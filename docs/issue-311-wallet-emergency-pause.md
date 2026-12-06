@@ -13,7 +13,7 @@ This branch tracks the wallet emergency pause work for the circuit-breaker mecha
 The contract is validated with:
 
 ```bash
-cargo test -p astroid-wallet
+cargo test -p Baobab-wallet
 ```
 
 Current result in this environment: 51 passed, 0 failed.

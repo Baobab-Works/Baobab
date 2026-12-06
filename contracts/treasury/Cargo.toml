@@ -1,6 +1,6 @@
 [package]
-name = "astroid-treasury"
-description = "Astroid Treasury contract: organizational fund custody with budget, policy, and multisig enforcement."
+name = "Baobab-treasury"
+description = "Baobab Treasury contract: organizational fund custody with budget, policy, and multisig enforcement."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -15,12 +15,12 @@ doctest = false
 
 [dependencies]
 soroban-sdk = { workspace = true }
-astroid-shared = { workspace = true }
-astroid-interfaces = { workspace = true }
+Baobab-shared = { workspace = true }
+Baobab-interfaces = { workspace = true }
 
 [dev-dependencies]
 soroban-sdk = { workspace = true, features = ["testutils"] }
 # Issue #308 tests deploy the real registry (to exercise the caller-verification
 # gate end to end) and the real wallet (as a registered, first-class depositor).
-astroid-registry = { path = "../registry" }
-astroid-wallet = { path = "../wallet" }
+Baobab-registry = { path = "../registry" }
+Baobab-wallet = { path = "../wallet" }

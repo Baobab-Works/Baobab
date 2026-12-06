@@ -1,6 +1,6 @@
 [package]
-name = "astroid-multisig"
-description = "Astroid MultiSig contract: N-of-M signer governance with time locks, emergency lock and proposal execution."
+name = "Baobab-multisig"
+description = "Baobab MultiSig contract: N-of-M signer governance with time locks, emergency lock and proposal execution."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -15,8 +15,8 @@ doctest = false
 
 [dependencies]
 soroban-sdk = { workspace = true }
-astroid-shared = { workspace = true }
-astroid-interfaces = { workspace = true }
+Baobab-shared = { workspace = true }
+Baobab-interfaces = { workspace = true }
 
 [dev-dependencies]
 soroban-sdk = { workspace = true, features = ["testutils"] }

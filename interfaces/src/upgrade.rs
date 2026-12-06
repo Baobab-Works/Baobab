@@ -3,7 +3,7 @@
 //! Soroban lets a contract replace its own code with
 //! [`soroban_sdk::deploy::Deployer::update_current_contract_wasm`]. On its own
 //! that is an unconditional power: whoever the contract accepts as an admin can
-//! point it at *any* uploaded Wasm. Astroid's upgrade strategy (PRD Doc 7
+//! point it at *any* uploaded Wasm. Baobab's upgrade strategy (PRD Doc 7
 //! §Upgrade Strategy) instead makes the registry the single source of truth for
 //! which implementations exist, so this module routes every member contract's
 //! upgrade through it:
@@ -19,13 +19,13 @@
 //! registry. Anything else fails with [`Error::Unauthorized`] and the contract
 //! keeps running its current code.
 //!
-//! The helpers live here rather than in `astroid-shared` because they need a
+//! The helpers live here rather than in `Baobab-shared` because they need a
 //! generated cross-contract client, and here rather than in each contract
 //! because every member contract must enforce the identical rule.
 
-use astroid_shared::constants::{INSTANCE_BUMP_AMOUNT, INSTANCE_LIFETIME_THRESHOLD};
-use astroid_shared::errors::Error;
-use astroid_shared::types::ModuleKind;
+use Baobab_shared::constants::{INSTANCE_BUMP_AMOUNT, INSTANCE_LIFETIME_THRESHOLD};
+use Baobab_shared::errors::Error;
+use Baobab_shared::types::ModuleKind;
 use soroban_sdk::{contractclient, contracttype, symbol_short, Address, BytesN, Env, String};
 
 /// The slice of the registry an upgrading contract needs: whether a Wasm hash is

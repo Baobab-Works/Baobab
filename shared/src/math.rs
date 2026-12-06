@@ -360,7 +360,7 @@ impl SafeBalance for i128 {
 // Batch allowance and expenditure verification
 // ---------------------------------------------------------------------------
 //
-// Financial arithmetic across the Astroid protocol requires strict overflow
+// Financial arithmetic across the Baobab protocol requires strict overflow
 // checks. When evaluating complex multi-signature proposals, batch payouts,
 // or multi-token budgets, verifying limits individually causes unnecessary gas
 // consumption and repetitive boilerplate. These helpers evaluate multiple

@@ -25,12 +25,12 @@
 //! `proposal/executed` events from `shared/src/events.rs` are asserted with
 //! their exact payloads.
 
-use astroid_budget::{BudgetContract, BudgetContractClient, Period};
-use astroid_multisig::{BatchCall, MultiSigContract, MultiSigContractClient, SignerWeight};
-use astroid_registry::{RegistryContract, RegistryContractClient};
-use astroid_shared::errors::Error;
-use astroid_shared::types::ModuleKind;
-use astroid_treasury::{TreasuryContract, TreasuryContractClient};
+use Baobab_budget::{BudgetContract, BudgetContractClient, Period};
+use Baobab_multisig::{BatchCall, MultiSigContract, MultiSigContractClient, SignerWeight};
+use Baobab_registry::{RegistryContract, RegistryContractClient};
+use Baobab_shared::errors::Error;
+use Baobab_shared::types::ModuleKind;
+use Baobab_treasury::{TreasuryContract, TreasuryContractClient};
 use soroban_sdk::testutils::{Address as _, Events};
 use soroban_sdk::{
     symbol_short, token, vec, Address, Bytes, Env, IntoVal, String, Symbol, TryFromVal, Val, Vec,

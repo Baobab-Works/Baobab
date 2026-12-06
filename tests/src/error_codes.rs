@@ -13,17 +13,17 @@
 //! stable under a second deployment, and that a code the table retires is never
 //! handed out again.
 
-use astroid_shared::errors::Error;
+use Baobab_shared::errors::Error;
 use soroban_sdk::testutils::{Address as _, Ledger};
 use soroban_sdk::{vec, Address, Env, String, Vec};
 
-use astroid_budget::BudgetContract;
-use astroid_multisig::{MultiSigContract, SignerWeight};
-use astroid_policy::PolicyContract;
-use astroid_registry::RegistryContract;
-use astroid_shared::types::ModuleKind;
-use astroid_treasury::TreasuryContract;
-use astroid_wallet::WalletContract;
+use Baobab_budget::BudgetContract;
+use Baobab_multisig::{MultiSigContract, SignerWeight};
+use Baobab_policy::PolicyContract;
+use Baobab_registry::RegistryContract;
+use Baobab_shared::types::ModuleKind;
+use Baobab_treasury::TreasuryContract;
+use Baobab_wallet::WalletContract;
 
 /// Every code in the canonical table, in the order the enum declares them.
 /// Written out literally rather than derived from [`Error::ALL`], because the
@@ -82,7 +82,7 @@ fn a_registry_refusal_reaches_the_caller_as_its_canonical_code() {
     let env = Env::default();
     env.mock_all_auths();
     let id = env.register_contract(None, RegistryContract);
-    let registry = astroid_registry::RegistryContractClient::new(&env, &id);
+    let registry = Baobab_registry::RegistryContractClient::new(&env, &id);
     let admin = Address::generate(&env);
     let owner = Address::generate(&env);
     registry.initialize(&admin);
@@ -103,7 +103,7 @@ fn a_budget_refusal_reaches_the_caller_as_its_canonical_code() {
     let env = Env::default();
     env.mock_all_auths();
     let id = env.register_contract(None, BudgetContract);
-    let budget = astroid_budget::BudgetContractClient::new(&env, &id);
+    let budget = Baobab_budget::BudgetContractClient::new(&env, &id);
     let admin = Address::generate(&env);
     budget.initialize(&admin);
 
@@ -116,7 +116,7 @@ fn a_budget_refusal_reaches_the_caller_as_its_canonical_code() {
         &admin,
         &live,
         &1_000,
-        &astroid_budget::Period::None,
+        &Baobab_budget::Period::None,
         &false,
         &0,
     );
@@ -138,7 +138,7 @@ fn a_policy_refusal_reaches_the_caller_as_its_canonical_code() {
     let env = Env::default();
     env.mock_all_auths();
     let id = env.register_contract(None, PolicyContract);
-    let policy = astroid_policy::PolicyContractClient::new(&env, &id);
+    let policy = Baobab_policy::PolicyContractClient::new(&env, &id);
     let owner = Address::generate(&env);
     policy.initialize();
     let pid = String::from_str(&env, "max_txn");
@@ -177,7 +177,7 @@ fn a_treasury_refusal_reaches_the_caller_as_its_canonical_code() {
     let env = Env::default();
     env.mock_all_auths();
     let id = env.register_contract(None, TreasuryContract);
-    let treasury = astroid_treasury::TreasuryContractClient::new(&env, &id);
+    let treasury = Baobab_treasury::TreasuryContractClient::new(&env, &id);
 
     // Never initialized: a missing record, reported as a code rather than a
     // trap, so an agent can tell it apart from a permission failure.
@@ -200,7 +200,7 @@ fn a_wallet_refusal_reaches_the_caller_as_its_canonical_code() {
     let env = Env::default();
     env.mock_all_auths();
     let id = env.register_contract(None, WalletContract);
-    let wallet = astroid_wallet::WalletContractClient::new(&env, &id);
+    let wallet = Baobab_wallet::WalletContractClient::new(&env, &id);
     let admin = Address::generate(&env);
     wallet.initialize(&admin);
     let owner = Address::generate(&env);
@@ -226,7 +226,7 @@ fn a_multisig_refusal_reaches_the_caller_as_its_canonical_code() {
     let env = Env::default();
     env.mock_all_auths();
     let id = env.register_contract(None, MultiSigContract);
-    let msig = astroid_multisig::MultiSigContractClient::new(&env, &id);
+    let msig = Baobab_multisig::MultiSigContractClient::new(&env, &id);
     let a = Address::generate(&env);
     let b = Address::generate(&env);
     let signers: Vec<SignerWeight> = vec![
@@ -261,7 +261,7 @@ fn codes_are_stable_across_separate_deployments() {
         let env = Env::default();
         env.mock_all_auths();
         let id = env.register_contract(None, BudgetContract);
-        let budget = astroid_budget::BudgetContractClient::new(&env, &id);
+        let budget = Baobab_budget::BudgetContractClient::new(&env, &id);
         let admin = Address::generate(&env);
         budget.initialize(&admin);
         let ghost = String::from_str(&env, "ghost");

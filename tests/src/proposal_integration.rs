@@ -17,11 +17,11 @@
 //! stays `Approved` and the deposit stays in custody. The `can_execute` view
 //! must agree with the entrypoint in every case.
 
-use astroid_multisig::{MultiSigContract, MultiSigContractClient, SignerWeight};
-use astroid_proposal::{ProposalContract, ProposalContractClient, ProposalState, ProposalTiming};
-use astroid_shared::constants::THRESHOLD_CHANGE_DELAY_LEDGERS;
-use astroid_shared::errors::Error;
-use astroid_shared::types::AssetAmount;
+use Baobab_multisig::{MultiSigContract, MultiSigContractClient, SignerWeight};
+use Baobab_proposal::{ProposalContract, ProposalContractClient, ProposalState, ProposalTiming};
+use Baobab_shared::constants::THRESHOLD_CHANGE_DELAY_LEDGERS;
+use Baobab_shared::errors::Error;
+use Baobab_shared::types::AssetAmount;
 use soroban_sdk::testutils::{Address as _, Ledger};
 use soroban_sdk::{token, vec, Address, Env, String, Vec};
 

@@ -3,6 +3,114 @@
 version = 3
 
 [[package]]
+name = "Baobab-budget"
+version = "0.1.0"
+dependencies = [
+ "Baobab-interfaces",
+ "Baobab-shared",
+ "soroban-sdk",
+]
+
+[[package]]
+name = "Baobab-escrow"
+version = "0.1.0"
+dependencies = [
+ "Baobab-interfaces",
+ "Baobab-shared",
+ "ed25519-dalek",
+ "soroban-sdk",
+]
+
+[[package]]
+name = "Baobab-integration-tests"
+version = "0.1.0"
+dependencies = [
+ "Baobab-budget",
+ "Baobab-escrow",
+ "Baobab-interfaces",
+ "Baobab-multisig",
+ "Baobab-policy",
+ "Baobab-proposal",
+ "Baobab-registry",
+ "Baobab-shared",
+ "Baobab-treasury",
+ "Baobab-wallet",
+ "soroban-sdk",
+]
+
+[[package]]
+name = "Baobab-interfaces"
+version = "0.1.0"
+dependencies = [
+ "Baobab-shared",
+ "soroban-sdk",
+]
+
+[[package]]
+name = "Baobab-multisig"
+version = "0.1.0"
+dependencies = [
+ "Baobab-interfaces",
+ "Baobab-shared",
+ "soroban-sdk",
+]
+
+[[package]]
+name = "Baobab-policy"
+version = "0.1.0"
+dependencies = [
+ "Baobab-interfaces",
+ "Baobab-shared",
+ "soroban-sdk",
+]
+
+[[package]]
+name = "Baobab-proposal"
+version = "0.1.0"
+dependencies = [
+ "Baobab-interfaces",
+ "Baobab-multisig",
+ "Baobab-shared",
+ "soroban-sdk",
+]
+
+[[package]]
+name = "Baobab-registry"
+version = "0.1.0"
+dependencies = [
+ "Baobab-interfaces",
+ "Baobab-shared",
+ "soroban-sdk",
+]
+
+[[package]]
+name = "Baobab-shared"
+version = "0.1.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "Baobab-treasury"
+version = "0.1.0"
+dependencies = [
+ "Baobab-interfaces",
+ "Baobab-registry",
+ "Baobab-shared",
+ "Baobab-wallet",
+ "soroban-sdk",
+]
+
+[[package]]
+name = "Baobab-wallet"
+version = "0.1.0"
+dependencies = [
+ "Baobab-interfaces",
+ "Baobab-shared",
+ "soroban-sdk",
+]
+
+[[package]]
 name = "addr2line"
 version = "0.27.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -33,114 +141,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7d5a26814d8dcb93b0e5a0ff3c6d80a8843bafb21b39e8e18a6f05471870e110"
 dependencies = [
  "derive_arbitrary",
-]
-
-[[package]]
-name = "astroid-budget"
-version = "0.1.0"
-dependencies = [
- "astroid-interfaces",
- "astroid-shared",
- "soroban-sdk",
-]
-
-[[package]]
-name = "astroid-escrow"
-version = "0.1.0"
-dependencies = [
- "astroid-interfaces",
- "astroid-shared",
- "ed25519-dalek",
- "soroban-sdk",
-]
-
-[[package]]
-name = "astroid-integration-tests"
-version = "0.1.0"
-dependencies = [
- "astroid-budget",
- "astroid-escrow",
- "astroid-interfaces",
- "astroid-multisig",
- "astroid-policy",
- "astroid-proposal",
- "astroid-registry",
- "astroid-shared",
- "astroid-treasury",
- "astroid-wallet",
- "soroban-sdk",
-]
-
-[[package]]
-name = "astroid-interfaces"
-version = "0.1.0"
-dependencies = [
- "astroid-shared",
- "soroban-sdk",
-]
-
-[[package]]
-name = "astroid-multisig"
-version = "0.1.0"
-dependencies = [
- "astroid-interfaces",
- "astroid-shared",
- "soroban-sdk",
-]
-
-[[package]]
-name = "astroid-policy"
-version = "0.1.0"
-dependencies = [
- "astroid-interfaces",
- "astroid-shared",
- "soroban-sdk",
-]
-
-[[package]]
-name = "astroid-proposal"
-version = "0.1.0"
-dependencies = [
- "astroid-interfaces",
- "astroid-multisig",
- "astroid-shared",
- "soroban-sdk",
-]
-
-[[package]]
-name = "astroid-registry"
-version = "0.1.0"
-dependencies = [
- "astroid-interfaces",
- "astroid-shared",
- "soroban-sdk",
-]
-
-[[package]]
-name = "astroid-shared"
-version = "0.1.0"
-dependencies = [
- "soroban-sdk",
-]
-
-[[package]]
-name = "astroid-treasury"
-version = "0.1.0"
-dependencies = [
- "astroid-interfaces",
- "astroid-registry",
- "astroid-shared",
- "astroid-wallet",
- "soroban-sdk",
-]
-
-[[package]]
-name = "astroid-wallet"
-version = "0.1.0"
-dependencies = [
- "astroid-interfaces",
- "astroid-shared",
- "soroban-sdk",
 ]
 
 [[package]]

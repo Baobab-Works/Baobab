@@ -20,13 +20,13 @@
 //! receives, and that no token balance, treasury ledger, or wallet ledger
 //! moved.
 
-use astroid_policy::{PolicyContract, PolicyContractClient};
-use astroid_registry::{RegistryContract, RegistryContractClient};
-use astroid_shared::errors::Error;
-use astroid_shared::types::ModuleKind;
-use astroid_treasury::{TreasuryContract, TreasuryContractClient};
-use astroid_wallet::access::Role;
-use astroid_wallet::{WalletContract, WalletContractClient};
+use Baobab_policy::{PolicyContract, PolicyContractClient};
+use Baobab_registry::{RegistryContract, RegistryContractClient};
+use Baobab_shared::errors::Error;
+use Baobab_shared::types::ModuleKind;
+use Baobab_treasury::{TreasuryContract, TreasuryContractClient};
+use Baobab_wallet::access::Role;
+use Baobab_wallet::{WalletContract, WalletContractClient};
 use soroban_sdk::testutils::{Address as _, Events};
 use soroban_sdk::{token, Address, BytesN, Env, IntoVal, String, Symbol, Val, Vec};
 

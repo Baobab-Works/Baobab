@@ -1,15 +1,15 @@
 #![no_std]
 #![allow(clippy::too_many_arguments)]
-//! # astroid-shared
+//! # Baobab-shared
 //!
-//! Common building blocks shared by every Astroid Soroban contract. Keeping
+//! Common building blocks shared by every Baobab Soroban contract. Keeping
 //! these in one crate guarantees deterministic error codes, a single event
 //! schema and identical, overflow-safe math across the whole protocol.
 //!
 //! Modules:
 //! - [`errors`]     — the canonical `#[contracterror]` code table.
 //! - [`events`]     — helpers that publish the standardized cross-cutting events
-//!   the Astroid backend subscribes to.
+//!   the Baobab backend subscribes to.
 //! - [`types`]      — `#[contracttype]` values reused by multiple contracts.
 //! - [`math`]       — checked `i128`/`u128`/`u64` arithmetic, balance validation
 //!   and batch allowance verification (`SafeAdd`/`SafeSub`/`SafeMul`/`SafeDiv`,

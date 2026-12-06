@@ -1,6 +1,6 @@
 [package]
-name = "astroid-registry"
-description = "Astroid Registry contract: source of truth for organizations, module addresses, ownership and version lookups."
+name = "Baobab-registry"
+description = "Baobab Registry contract: source of truth for organizations, module addresses, ownership and version lookups."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -15,8 +15,8 @@ doctest = false
 
 [dependencies]
 soroban-sdk = { workspace = true }
-astroid-shared = { workspace = true }
-astroid-interfaces = { workspace = true }
+Baobab-shared = { workspace = true }
+Baobab-interfaces = { workspace = true }
 
 [dev-dependencies]
 soroban-sdk = { workspace = true, features = ["testutils"] }

@@ -1,6 +1,6 @@
 #![no_std]
 #![allow(clippy::too_many_arguments)]
-//! # Astroid MultiSig Contract
+//! # Baobab MultiSig Contract
 //!
 //! Prevents unilateral spending by requiring an approval **weight** threshold
 //! before an action executes (PRD Doc 7 §MultiSig). Each signer is assigned a
@@ -59,7 +59,7 @@
 //!
 //! The proposal lifecycle events (`proposal/created`, `proposal/approved`,
 //! `proposal/executed`) are published through the standard helpers in
-//! `astroid_shared::events`, so every contract emits them identically.
+//! `Baobab_shared::events`, so every contract emits them identically.
 //!
 //! Events: `signer/added`, `signer/removed`, `signer/weight`,
 //! `threshold/changed`, `timelock/changed`, `govchange/proposed`,
@@ -77,16 +77,16 @@
 //! [`Error::TimelockNotExpired`]; governance calls from a non-signer with
 //! [`Error::UnauthorizedModification`].
 
-use astroid_interfaces::{MultisigInterface, ProposalState, UpgradeableInterface};
-use astroid_shared::constants::{
+use Baobab_interfaces::{MultisigInterface, ProposalState, UpgradeableInterface};
+use Baobab_shared::constants::{
     GOVERNANCE_GRACE_PERIOD, INSTANCE_BUMP_AMOUNT, INSTANCE_LIFETIME_THRESHOLD, MAX_BATCH_CALLS,
     MAX_SIGNERS, MAX_TIMELOCK_DELAY, MIN_THRESHOLD, MIN_TIMELOCK_DELAY, PERSISTENT_BUMP_AMOUNT,
     PERSISTENT_LIFETIME_THRESHOLD, THRESHOLD_CHANGE_DELAY_LEDGERS,
 };
-use astroid_shared::errors::Error;
-use astroid_shared::events;
-use astroid_shared::math::{checked_add, checked_sub};
-use astroid_shared::validation::require_time_reached;
+use Baobab_shared::errors::Error;
+use Baobab_shared::events;
+use Baobab_shared::math::{checked_add, checked_sub};
+use Baobab_shared::validation::require_time_reached;
 use soroban_sdk::{
     contract, contractimpl, symbol_short, vec, Address, Bytes, Env, IntoVal, Symbol, Val, Vec,
 };
@@ -1736,14 +1736,14 @@ impl UpgradeableInterface for MultiSigContract {
         admin: Address,
         registry: Address,
     ) -> Result<(), Error> {
-        astroid_interfaces::upgrade::set_authority(&env, &caller, &admin, &registry)
+        Baobab_interfaces::upgrade::set_authority(&env, &caller, &admin, &registry)
     }
 
     /// Read the recorded upgrade authority.
     fn get_upgrade_authority(
         env: Env,
-    ) -> Result<astroid_interfaces::upgrade::UpgradeAuthority, Error> {
-        astroid_interfaces::upgrade::get_authority(&env)
+    ) -> Result<Baobab_interfaces::upgrade::UpgradeAuthority, Error> {
+        Baobab_interfaces::upgrade::get_authority(&env)
     }
 
     /// Replace this contract's code with `wasm_hash`.
@@ -1752,10 +1752,10 @@ impl UpgradeableInterface for MultiSigContract {
     /// `wasm_hash` must be approved for `ModuleKind::Multisig` in the registry.
     /// Any other outcome leaves the contract running its current code.
     fn upgrade(env: Env, caller: Address, wasm_hash: soroban_sdk::BytesN<32>) -> Result<(), Error> {
-        astroid_interfaces::upgrade::perform(
+        Baobab_interfaces::upgrade::perform(
             &env,
             &caller,
-            astroid_shared::types::ModuleKind::Multisig,
+            Baobab_shared::types::ModuleKind::Multisig,
             wasm_hash,
         )
     }

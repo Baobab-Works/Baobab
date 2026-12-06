@@ -22,7 +22,7 @@
 //!
 //! ## Topic naming convention (Issue #493)
 //!
-//! Every tuple-topic event published by an Astroid contract follows one shape:
+//! Every tuple-topic event published by an Baobab contract follows one shape:
 //!
 //! ```text
 //! (category, action)            -- e.g. ("budget", "consumed")
@@ -206,7 +206,7 @@ pub struct DepositRecorded {
     pub recorded_at: u64,
 }
 
-/// Canonical, structured event schema emitted by every Astroid contract.
+/// Canonical, structured event schema emitted by every Baobab contract.
 ///
 /// Publish with `events::publish(env, ContractEvent::Variant { .. })`. Each
 /// variant becomes a single-topic event (the variant symbol) carrying a typed
@@ -1462,7 +1462,7 @@ pub const PROPOSAL_STATE_CHANGED: Symbol = symbol_short!("state");
 /// Typed payload of [`proposal_state_changed`] (Issue #497).
 ///
 /// `from` / `to` are the `u32` discriminants of the proposal lifecycle enum
-/// (`astroid_interfaces::proposal::ProposalState`), which this crate cannot
+/// (`Baobab_interfaces::proposal::ProposalState`), which this crate cannot
 /// name without a dependency cycle.
 #[contracttype]
 #[derive(Clone, Debug, Eq, PartialEq)]

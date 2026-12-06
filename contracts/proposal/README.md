@@ -29,7 +29,7 @@ A proposal links off-chain context — `wallet`, `policy` and `org` — so the b
 
 ## Core Arithmetic and Safety
 
-All value math goes through the shared checked helpers in `astroid-shared` (`math.rs`), which return deterministic `Error` codes instead of panicking on overflow:
+All value math goes through the shared checked helpers in `Baobab-shared` (`math.rs`), which return deterministic `Error` codes instead of panicking on overflow:
 
 - `checked_add`, `checked_sub`, `checked_mul`, `checked_div` for `i128` and `u128`
 - `checked_add_u64`, `checked_sub_u64`, `checked_mul_u64`, `checked_div_u64` for `u64`
@@ -159,7 +159,7 @@ Crank helpers: purge expired proposals with settled deposits to reclaim storage.
 
 ## Error Codes
 
-All errors are from the shared `astroid-shared::errors::Error` enum. Proposal-specific codes:
+All errors are from the shared `Baobab-shared::errors::Error` enum. Proposal-specific codes:
 
 | Code | Wire Name               | Trigger                                                  |
 |------|-------------------------|----------------------------------------------------------|
@@ -174,7 +174,7 @@ All errors are from the shared `astroid-shared::errors::Error` enum. Proposal-sp
 
 ## Events
 
-All events are published through the shared `astroid-shared::events` module, ensuring a consistent schema across all Astroid contracts.
+All events are published through the shared `Baobab-shared::events` module, ensuring a consistent schema across all Baobab contracts.
 
 | Event                      | Topic                              | Payload                                                        |
 |----------------------------|------------------------------------|----------------------------------------------------------------|
@@ -287,15 +287,15 @@ All proposal functionality is tested in `contracts/proposal/src/test.rs`. The te
 Run proposal tests with:
 
 ```bash
-cargo test -p astroid-contract -- proposal
+cargo test -p Baobab-contract -- proposal
 ```
 
 The full workspace test suite (`cargo test --workspace`) also exercises the proposal contract through integration tests in other crates (wallet, multisig, treasury, budget).
 
 ## Further Reading
 
-- [PRD Doc 7](https://prd.astroid.dev/7) — authoritative smart‑contract architecture
-- [`astroid-shared::math`] — checked arithmetic helpers
-- [`astroid-shared::events`] — standardized event emission
-- [`astroid-shared::errors`] — deterministic error code table
-- [`astroid-interfaces::proposal::ProposalInterface`] — the interface definition
+- [PRD Doc 7](https://prd.Baobab.dev/7) — authoritative smart‑contract architecture
+- [`Baobab-shared::math`] — checked arithmetic helpers
+- [`Baobab-shared::events`] — standardized event emission
+- [`Baobab-shared::errors`] — deterministic error code table
+- [`Baobab-interfaces::proposal::ProposalInterface`] — the interface definition

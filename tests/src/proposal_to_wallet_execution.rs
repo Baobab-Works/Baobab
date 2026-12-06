@@ -34,19 +34,19 @@
 //! [`Error`] code, and cross-checked against real token balances to prove
 //! nothing moved.
 
-use astroid_budget::{BudgetContract, BudgetContractClient, Period};
-use astroid_escrow::{EscrowContract, EscrowContractClient};
-use astroid_multisig::{BatchCall, MultiSigContract, MultiSigContractClient, SignerWeight};
-use astroid_policy::{PolicyContract, PolicyContractClient};
-use astroid_proposal::{
+use Baobab_budget::{BudgetContract, BudgetContractClient, Period};
+use Baobab_escrow::{EscrowContract, EscrowContractClient};
+use Baobab_multisig::{BatchCall, MultiSigContract, MultiSigContractClient, SignerWeight};
+use Baobab_policy::{PolicyContract, PolicyContractClient};
+use Baobab_proposal::{
     ProposalContract, ProposalContractClient, ProposalState, ProposalTiming, VoteBars,
 };
-use astroid_registry::{RegistryContract, RegistryContractClient};
-use astroid_shared::errors::Error;
-use astroid_shared::types::{AssetAmount, ModuleKind, ResourceState};
-use astroid_treasury::{TreasuryContract, TreasuryContractClient};
-use astroid_wallet::access::Role;
-use astroid_wallet::{WalletContract, WalletContractClient};
+use Baobab_registry::{RegistryContract, RegistryContractClient};
+use Baobab_shared::errors::Error;
+use Baobab_shared::types::{AssetAmount, ModuleKind, ResourceState};
+use Baobab_treasury::{TreasuryContract, TreasuryContractClient};
+use Baobab_wallet::access::Role;
+use Baobab_wallet::{WalletContract, WalletContractClient};
 use soroban_sdk::{
     symbol_short,
     testutils::{Address as _, Ledger},

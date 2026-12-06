@@ -3,7 +3,7 @@
 ## Our Pledge
 
 We as members, contributors, and leaders pledge to make participation in the
-Astroid community a harassment-free experience for everyone, regardless of age,
+Baobab community a harassment-free experience for everyone, regardless of age,
 body size, visible or invisible disability, ethnicity, sex characteristics,
 gender identity and expression, level of experience, education, socio-economic
 status, nationality, personal appearance, race, religion, or sexual identity
@@ -35,7 +35,7 @@ Examples of unacceptable behavior:
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to the community leaders responsible for enforcement at
-`conduct@astroid.dev`. All complaints will be reviewed and investigated
+`conduct@Baobab.dev`. All complaints will be reviewed and investigated
 promptly and fairly.
 
 This Code of Conduct is adapted from the [Contributor Covenant][homepage],

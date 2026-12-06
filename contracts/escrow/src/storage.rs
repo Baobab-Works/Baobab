@@ -1,10 +1,10 @@
-use astroid_shared::constants::{
+use Baobab_shared::constants::{
     INSTANCE_BUMP_AMOUNT, INSTANCE_LIFETIME_THRESHOLD, PERSISTENT_BUMP_AMOUNT,
     PERSISTENT_LIFETIME_THRESHOLD,
 };
-use astroid_shared::errors::Error;
-use astroid_shared::math::checked_add;
-use astroid_shared::types::AssetAmount;
+use Baobab_shared::errors::Error;
+use Baobab_shared::math::checked_add;
+use Baobab_shared::types::AssetAmount;
 use soroban_sdk::{contracttype, Address, BytesN, Env, String, Vec};
 
 /// Release type for time-locked escrow schedules.

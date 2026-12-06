@@ -13,10 +13,10 @@
 //! movement, the freed storage (including release-condition metadata), the
 //! typed event payload and the refusal to refund twice.
 
-use astroid_escrow::{EscrowContract, EscrowContractClient, ReleaseConditionConfig};
-use astroid_shared::errors::Error;
-use astroid_shared::events::{EscrowExpiration, EscrowSettlement, ESCROW_FUNDS_REFUNDED};
-use astroid_shared::types::AssetAmount;
+use Baobab_escrow::{EscrowContract, EscrowContractClient, ReleaseConditionConfig};
+use Baobab_shared::errors::Error;
+use Baobab_shared::events::{EscrowExpiration, EscrowSettlement, ESCROW_FUNDS_REFUNDED};
+use Baobab_shared::types::AssetAmount;
 use soroban_sdk::{
     testutils::{Address as _, Events as _, Ledger},
     token, vec, Address, Env, IntoVal, String, Symbol, TryFromVal, Val, Vec,
@@ -156,7 +156,7 @@ fn cleanup_expired_before_expiration_is_rejected() {
         h.escrow.try_cleanup_expired(&id),
         Err(Ok(Error::EscrowNotExpired))
     );
-    assert_eq!(h.escrow.get(&id).state, astroid_escrow::EscrowState::Funded);
+    assert_eq!(h.escrow.get(&id).state, Baobab_escrow::EscrowState::Funded);
     assert_eq!(balance(&h, &h.sender), AMOUNT * 3);
     assert_eq!(balance(&h, &h.escrow.address), AMOUNT);
 }
@@ -172,7 +172,7 @@ fn cleanup_expired_during_grace_is_rejected() {
         h.escrow.try_cleanup_expired(&id),
         Err(Ok(Error::GraceActive))
     );
-    assert_eq!(h.escrow.get(&id).state, astroid_escrow::EscrowState::Funded);
+    assert_eq!(h.escrow.get(&id).state, Baobab_escrow::EscrowState::Funded);
     assert_eq!(balance(&h, &h.escrow.address), AMOUNT);
 }
 
@@ -261,7 +261,7 @@ fn cleanup_expired_respects_the_refund_window() {
         h.escrow.try_cleanup_expired(&id),
         Err(Ok(Error::EscrowExpired))
     );
-    assert_eq!(h.escrow.get(&id).state, astroid_escrow::EscrowState::Funded);
+    assert_eq!(h.escrow.get(&id).state, Baobab_escrow::EscrowState::Funded);
     assert_eq!(balance(&h, &h.escrow.address), AMOUNT);
 }
 

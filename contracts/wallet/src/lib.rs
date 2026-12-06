@@ -1,6 +1,6 @@
 #![no_std]
 #![allow(clippy::too_many_arguments)]
-//! # Astroid Wallet Contract
+//! # Baobab Wallet Contract
 //!
 //! Programmable, stateful custody wallets for AI agents. The contract is the
 //! on-chain custodian: real assets (Stellar Asset Contract tokens) are held at
@@ -123,17 +123,17 @@
 //! plus wallet-scoped state-change and role-administration events.
 
 use crate::access::Role;
-use astroid_interfaces::upgrade::{UpgradeAuthorizationClient, UpgradeRegistryClient};
-use astroid_interfaces::{BudgetClient, PolicyClient, RegistryClient, UpgradeableInterface};
-use astroid_shared::constants;
-use astroid_shared::ensure;
-use astroid_shared::errors::Error;
-use astroid_shared::events;
-use astroid_shared::math::{checked_add, validate_sufficient_balance, SafeAdd, SafeSub};
-use astroid_shared::token::{safe_transfer, token_balance};
-pub use astroid_shared::types::WalletData;
-use astroid_shared::types::{ModuleId, ModuleKind, ResourceState};
-use astroid_shared::validation::{require_non_empty, require_positive_amount};
+use Baobab_interfaces::upgrade::{UpgradeAuthorizationClient, UpgradeRegistryClient};
+use Baobab_interfaces::{BudgetClient, PolicyClient, RegistryClient, UpgradeableInterface};
+use Baobab_shared::constants;
+use Baobab_shared::ensure;
+use Baobab_shared::errors::Error;
+use Baobab_shared::events;
+use Baobab_shared::math::{checked_add, validate_sufficient_balance, SafeAdd, SafeSub};
+use Baobab_shared::token::{safe_transfer, token_balance};
+pub use Baobab_shared::types::WalletData;
+use Baobab_shared::types::{ModuleId, ModuleKind, ResourceState};
+use Baobab_shared::validation::{require_non_empty, require_positive_amount};
 use soroban_sdk::{
     contract, contractimpl, contracttype, symbol_short, token, Address, BytesN, Env, String,
     Symbol, Val, Vec,
@@ -1985,7 +1985,7 @@ impl WalletContract {
     fn upgrade_registry(env: &Env) -> Result<Address, Error> {
         storage::registry(env)
             .or_else(|| {
-                astroid_interfaces::upgrade::get_authority(env)
+                Baobab_interfaces::upgrade::get_authority(env)
                     .ok()
                     .map(|authority| authority.registry)
             })
@@ -2047,14 +2047,14 @@ impl UpgradeableInterface for WalletContract {
         admin: Address,
         registry: Address,
     ) -> Result<(), Error> {
-        astroid_interfaces::upgrade::set_authority(&env, &caller, &admin, &registry)
+        Baobab_interfaces::upgrade::set_authority(&env, &caller, &admin, &registry)
     }
 
     /// Read the recorded legacy upgrade authority.
     fn get_upgrade_authority(
         env: Env,
-    ) -> Result<astroid_interfaces::upgrade::UpgradeAuthority, Error> {
-        astroid_interfaces::upgrade::get_authority(&env)
+    ) -> Result<Baobab_interfaces::upgrade::UpgradeAuthority, Error> {
+        Baobab_interfaces::upgrade::get_authority(&env)
     }
 
     /// Replace this contract's code with `wasm_hash`.
@@ -2071,7 +2071,7 @@ impl UpgradeableInterface for WalletContract {
         let registry = Self::upgrade_registry(&env)?;
         Self::require_registry_upgrader(&env, &registry, &caller)?;
         Self::require_approved_wasm(&env, &registry, &wasm_hash)?;
-        astroid_interfaces::upgrade::apply(&env, ModuleKind::Wallet, wasm_hash)
+        Baobab_interfaces::upgrade::apply(&env, ModuleKind::Wallet, wasm_hash)
     }
 }
 

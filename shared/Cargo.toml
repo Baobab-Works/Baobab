@@ -1,6 +1,6 @@
 [package]
-name = "astroid-shared"
-description = "Shared errors, events, types, math, validation and constants for Astroid Soroban contracts."
+name = "Baobab-shared"
+description = "Shared errors, events, types, math, validation and constants for Baobab Soroban contracts."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

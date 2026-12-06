@@ -11,13 +11,13 @@
 //! * the reverting `transfer` path, which still reports `PolicyDenied`;
 //! * a validated batch action evaluated under its own `policy_id`.
 
-use astroid_policy::{PolicyContract, PolicyContractClient};
-use astroid_registry::{RegistryContract, RegistryContractClient};
-use astroid_shared::errors::Error;
-use astroid_shared::events::PolicyViolationEvent;
-use astroid_shared::types::ModuleKind;
-use astroid_wallet::access::Role;
-use astroid_wallet::{BatchAction, ContractCall, WalletContract, WalletContractClient};
+use Baobab_policy::{PolicyContract, PolicyContractClient};
+use Baobab_registry::{RegistryContract, RegistryContractClient};
+use Baobab_shared::errors::Error;
+use Baobab_shared::events::PolicyViolationEvent;
+use Baobab_shared::types::ModuleKind;
+use Baobab_wallet::access::Role;
+use Baobab_wallet::{BatchAction, ContractCall, WalletContract, WalletContractClient};
 use soroban_sdk::testutils::{Address as _, Events};
 use soroban_sdk::{
     token, vec, Address, BytesN, Env, IntoVal, String, Symbol, TryFromVal, Val, Vec,

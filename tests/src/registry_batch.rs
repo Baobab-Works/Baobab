@@ -1,15 +1,15 @@
 //! Cross-contract batch reads against the Registry.
 //!
 //! A consumer contract resolves several of an organization's modules through
-//! the generated [`RegistryClient`] from `astroid-interfaces` — the same typed
+//! the generated [`RegistryClient`] from `Baobab-interfaces` — the same typed
 //! surface a production contract would use — rather than through the
 //! registry's own test client.
 
-use astroid_interfaces::RegistryClient;
-use astroid_registry::{RegistryContract, RegistryContractClient};
-use astroid_shared::constants::MAX_REGISTRY_BATCH;
-use astroid_shared::errors::Error;
-use astroid_shared::types::{ModuleId, ModuleInfo, ModuleKind};
+use Baobab_interfaces::RegistryClient;
+use Baobab_registry::{RegistryContract, RegistryContractClient};
+use Baobab_shared::constants::MAX_REGISTRY_BATCH;
+use Baobab_shared::errors::Error;
+use Baobab_shared::types::{ModuleId, ModuleInfo, ModuleKind};
 use soroban_sdk::testutils::Address as _;
 use soroban_sdk::{contract, contractimpl, vec, Address, Env, String, Vec};
 

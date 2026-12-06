@@ -1,6 +1,6 @@
 [package]
-name = "astroid-integration-tests"
-description = "End-to-end integration tests for the Astroid contract workspace."
+name = "Baobab-integration-tests"
+description = "End-to-end integration tests for the Baobab contract workspace."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -16,19 +16,19 @@ doctest = false
 
 [dependencies]
 soroban-sdk = { workspace = true }
-astroid-shared = { workspace = true }
-astroid-interfaces = { workspace = true }
+Baobab-shared = { workspace = true }
+Baobab-interfaces = { workspace = true }
 
 # Integration tests deploy every workspace contract into a shared Env, so all
 # eight contracts are compiled in as dev-dependencies.
-astroid-budget = { path = "../contracts/budget" }
-astroid-escrow = { path = "../contracts/escrow" }
-astroid-multisig = { path = "../contracts/multisig" }
-astroid-policy = { path = "../contracts/policy" }
-astroid-proposal = { path = "../contracts/proposal" }
-astroid-registry = { path = "../contracts/registry" }
-astroid-treasury = { path = "../contracts/treasury" }
-astroid-wallet = { path = "../contracts/wallet" }
+Baobab-budget = { path = "../contracts/budget" }
+Baobab-escrow = { path = "../contracts/escrow" }
+Baobab-multisig = { path = "../contracts/multisig" }
+Baobab-policy = { path = "../contracts/policy" }
+Baobab-proposal = { path = "../contracts/proposal" }
+Baobab-registry = { path = "../contracts/registry" }
+Baobab-treasury = { path = "../contracts/treasury" }
+Baobab-wallet = { path = "../contracts/wallet" }
 
 [dev-dependencies]
 soroban-sdk = { workspace = true, features = ["testutils"] }

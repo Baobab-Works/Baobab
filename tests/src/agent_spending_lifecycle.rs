@@ -15,10 +15,10 @@
 //! no balance or accounting state changed, proving auth guards and policy /
 //! budget gates fire before any value moves.
 
-use astroid_budget::Period;
-use astroid_shared::errors::Error;
-use astroid_shared::types::ModuleKind;
-use astroid_wallet::access::Role;
+use Baobab_budget::Period;
+use Baobab_shared::errors::Error;
+use Baobab_shared::types::ModuleKind;
+use Baobab_wallet::access::Role;
 use soroban_sdk::{testutils::Address as _, Address};
 
 use super::e2e_agent_spending::{

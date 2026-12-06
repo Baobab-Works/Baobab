@@ -18,12 +18,12 @@
 //!    caller receives across the contract boundary, and for the fact that no
 //!    token balance or treasury ledger entry moved.
 
-use astroid_registry::{RegistryContract, RegistryContractClient};
-use astroid_shared::errors::Error;
-use astroid_shared::types::ModuleKind;
-use astroid_treasury::{TreasuryContract, TreasuryContractClient};
-use astroid_wallet::access::Role;
-use astroid_wallet::{WalletContract, WalletContractClient};
+use Baobab_registry::{RegistryContract, RegistryContractClient};
+use Baobab_shared::errors::Error;
+use Baobab_shared::types::ModuleKind;
+use Baobab_treasury::{TreasuryContract, TreasuryContractClient};
+use Baobab_wallet::access::Role;
+use Baobab_wallet::{WalletContract, WalletContractClient};
 use soroban_sdk::testutils::Address as _;
 use soroban_sdk::{token, Address, Env, String};
 

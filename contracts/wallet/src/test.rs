@@ -3,8 +3,8 @@ extern crate std;
 
 use crate::access::Role;
 use crate::{BatchAction, BatchReceipt, ContractCall, WalletContract, WalletContractClient};
-use astroid_shared::errors::Error;
-use astroid_shared::types::ResourceState;
+use Baobab_shared::errors::Error;
+use Baobab_shared::types::ResourceState;
 use soroban_sdk::testutils::{Address as _, Ledger};
 use soroban_sdk::{
     contract, contractimpl, contracttype, symbol_short, testutils::Events, token, Address, Env,
@@ -3087,7 +3087,7 @@ mod unauthorized_access_tests {
 
 #[test]
 fn wallet_events_use_canonical_builders() {
-    use astroid_shared::events::topic;
+    use Baobab_shared::events::topic;
     let h = setup();
     let org = String::from_str(&h.env, "acme");
     h.client.set_org(&h.admin, &org);

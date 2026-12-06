@@ -1,6 +1,6 @@
 [package]
-name = "astroid-escrow"
-description = "Astroid Escrow contract: temporary custody released only when predefined conditions resolve."
+name = "Baobab-escrow"
+description = "Baobab Escrow contract: temporary custody released only when predefined conditions resolve."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -15,8 +15,8 @@ doctest = false
 
 [dependencies]
 soroban-sdk = { workspace = true }
-astroid-shared = { workspace = true }
-astroid-interfaces = { workspace = true }
+Baobab-shared = { workspace = true }
+Baobab-interfaces = { workspace = true }
 
 [dev-dependencies]
 soroban-sdk = { workspace = true, features = ["testutils"] }

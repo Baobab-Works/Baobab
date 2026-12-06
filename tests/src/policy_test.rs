@@ -1,7 +1,7 @@
 //! Integration tests for multi-rule policy composition.
 //!
 //! The policy module is deployed into a shared mock [`Env`] and driven through
-//! the **shared interface client** (`astroid_interfaces::PolicyClient`), which
+//! the **shared interface client** (`Baobab_interfaces::PolicyClient`), which
 //! is exactly how the rest of the protocol (treasury, wallet) asks a policy
 //! whether a spend may happen. Rule management happens through the contract's
 //! own client, so each test covers the full path: register rules → evaluate
@@ -11,9 +11,9 @@
 //! policy: independent rule trees stacked on one policy where **every** rule
 //! must pass for a transaction to be authorized.
 
-use astroid_interfaces::PolicyClient;
-use astroid_policy::{PolicyContract, PolicyContractClient, RuleNode, RuleOp, RuleTree};
-use astroid_shared::errors::Error;
+use Baobab_interfaces::PolicyClient;
+use Baobab_policy::{PolicyContract, PolicyContractClient, RuleNode, RuleOp, RuleTree};
+use Baobab_shared::errors::Error;
 use soroban_sdk::{testutils::Address as _, Address, BytesN, Env, String};
 
 const POLICY_ID: &str = "org-governance";

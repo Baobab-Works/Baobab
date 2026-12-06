@@ -17,9 +17,9 @@
 //! in the topic so one escrow can be followed without decoding payloads, and
 //! that the amount an event reports matches the tokens that moved.
 
-use astroid_escrow::{EscrowContract, EscrowContractClient, EscrowState};
-use astroid_shared::events::{EscrowSettlement, ESCROW_FUNDS_REFUNDED, ESCROW_FUNDS_RELEASED};
-use astroid_shared::types::AssetAmount;
+use Baobab_escrow::{EscrowContract, EscrowContractClient, EscrowState};
+use Baobab_shared::events::{EscrowSettlement, ESCROW_FUNDS_REFUNDED, ESCROW_FUNDS_RELEASED};
+use Baobab_shared::types::AssetAmount;
 use soroban_sdk::{
     symbol_short,
     testutils::{Address as _, Events as _, Ledger},

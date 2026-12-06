@@ -20,9 +20,9 @@
 //! internally (panicking on error), so the refusal tests use `try_*` variants
 //! and assert on the deterministic [`Error`] codes.
 
-use astroid_escrow::{EscrowContract, EscrowContractClient, EscrowState};
-use astroid_shared::events::ContractEvent;
-use astroid_shared::types::AssetAmount;
+use Baobab_escrow::{EscrowContract, EscrowContractClient, EscrowState};
+use Baobab_shared::events::ContractEvent;
+use Baobab_shared::types::AssetAmount;
 use soroban_sdk::{
     testutils::{Address as _, Events as _, Ledger},
     token, vec, Address, Env, IntoVal, String, Vec,
@@ -167,7 +167,7 @@ fn escrow_release_lifecycle_moves_funds_to_recipient() {
 
     // Only the arbiter may release.
     let res = h.escrow.try_release(&h.stranger, &id, &AMOUNT);
-    assert_eq!(res, Err(Ok(astroid_shared::errors::Error::Unauthorized)));
+    assert_eq!(res, Err(Ok(Baobab_shared::errors::Error::Unauthorized)));
 
     // Release inside the window pays the recipient in full.
     h.escrow.release(&h.arbiter, &id, &AMOUNT);
@@ -202,11 +202,11 @@ fn escrow_expired_refund_returns_funds_to_depositor() {
     // Refund is refused while the escrow is live: before the deadline with
     // `TimeLockActive`, during the grace window with `GraceActive`.
     let res = h.escrow.try_refund(&h.sender, &id);
-    assert_eq!(res, Err(Ok(astroid_shared::errors::Error::TimeLockActive)));
+    assert_eq!(res, Err(Ok(Baobab_shared::errors::Error::TimeLockActive)));
 
     h.env.ledger().with_mut(|l| l.timestamp = deadline + 1);
     let res = h.escrow.try_refund(&h.sender, &id);
-    assert_eq!(res, Err(Ok(astroid_shared::errors::Error::GraceActive)));
+    assert_eq!(res, Err(Ok(Baobab_shared::errors::Error::GraceActive)));
 
     // A keeper flags the escrow expired once the grace has elapsed.
     past_grace(&h, deadline);
@@ -218,7 +218,7 @@ fn escrow_expired_refund_returns_funds_to_depositor() {
 
     // Only the recorded sender may refund.
     let res = h.escrow.try_refund(&h.stranger, &id);
-    assert_eq!(res, Err(Ok(astroid_shared::errors::Error::Unauthorized)));
+    assert_eq!(res, Err(Ok(Baobab_shared::errors::Error::Unauthorized)));
 
     // The refund returns the full custody balance to the depositor.
     h.escrow.refund(&h.sender, &id);
@@ -294,7 +294,7 @@ fn released_escrow_is_excluded_from_refund() {
     past_grace(&h, deadline);
 
     let res = h.escrow.try_refund(&h.sender, &id);
-    assert_eq!(res, Err(Ok(astroid_shared::errors::Error::InvalidState)));
+    assert_eq!(res, Err(Ok(Baobab_shared::errors::Error::InvalidState)));
     assert_eq!(h.escrow.get(&id).state, EscrowState::Released);
     assert_eq!(balance(&h, &h.sender), 0);
     assert_eq!(balance(&h, &h.recipient), AMOUNT);
@@ -314,14 +314,14 @@ fn expired_escrow_is_excluded_from_release() {
     // the deadline on the attempt, not just against the stored marker.
     past_grace(&h, deadline);
     let res = h.escrow.try_release(&h.arbiter, &id, &AMOUNT);
-    assert_eq!(res, Err(Ok(astroid_shared::errors::Error::EscrowExpired)));
+    assert_eq!(res, Err(Ok(Baobab_shared::errors::Error::EscrowExpired)));
     assert_eq!(h.escrow.get(&id).state, EscrowState::Funded);
     assert_eq!(balance(&h, &h.escrow.address), AMOUNT);
 
     // Explicitly marked: same refusal.
     h.escrow.expire(&id);
     let res = h.escrow.try_release(&h.arbiter, &id, &AMOUNT);
-    assert_eq!(res, Err(Ok(astroid_shared::errors::Error::InvalidState)));
+    assert_eq!(res, Err(Ok(Baobab_shared::errors::Error::InvalidState)));
     assert_eq!(balance(&h, &h.escrow.address), AMOUNT);
     assert_eq!(balance(&h, &h.recipient), 0);
 }
@@ -339,7 +339,7 @@ fn refund_cannot_be_executed_twice() {
     assert_eq!(balance(&h, &h.sender), AMOUNT);
 
     let res = h.escrow.try_refund(&h.sender, &id);
-    assert_eq!(res, Err(Ok(astroid_shared::errors::Error::InvalidState)));
+    assert_eq!(res, Err(Ok(Baobab_shared::errors::Error::InvalidState)));
     assert_eq!(h.escrow.get(&id).state, EscrowState::Refunded);
     assert_eq!(balance(&h, &h.sender), AMOUNT);
     assert_eq!(balance(&h, &h.escrow.address), 0);

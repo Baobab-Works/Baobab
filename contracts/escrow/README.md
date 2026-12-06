@@ -1,4 +1,4 @@
-# astroid-escrow
+# Baobab-escrow
 
 Escrow contract — temporary custody until a designated arbiter resolves the
 release condition. A single agreement can hold several distinct Stellar
@@ -38,13 +38,13 @@ funder ──► create(sender, recipient, arbiter, assets[], deadline, memo,
 ## Deployment
 
 The escrow is a standalone contract: it has no constructor dependencies on
-the other Astroid modules, so it can be deployed at any point after the
+the other Baobab modules, so it can be deployed at any point after the
 registry. Build and test it from the workspace root:
 
 ```bash
-stellar contract build                 # → target/wasm32v1-none/release/astroid_escrow.wasm
-cargo test -p astroid-escrow           # unit tests (src/test.rs)
-cargo test -p astroid-integration-tests escrow   # cross-contract scenarios
+stellar contract build                 # → target/wasm32v1-none/release/Baobab_escrow.wasm
+cargo test -p Baobab-escrow           # unit tests (src/test.rs)
+cargo test -p Baobab-integration-tests escrow   # cross-contract scenarios
 ```
 
 Deploy and initialize on testnet (replace `alice` with your funded identity):
@@ -52,7 +52,7 @@ Deploy and initialize on testnet (replace `alice` with your funded identity):
 ```bash
 # 1. Deploy the Wasm and record the contract id.
 ESCROW=$(stellar contract deploy \
-  --wasm target/wasm32v1-none/release/astroid_escrow.wasm \
+  --wasm target/wasm32v1-none/release/Baobab_escrow.wasm \
   --source alice --network testnet)
 
 # 2. Initialize once. `admin` manages the token whitelist.
@@ -203,7 +203,7 @@ are still emitted for existing dashboards.
 
 ## Error codes
 
-Codes are the shared `astroid_shared::errors::Error` values, so they mean the
+Codes are the shared `Baobab_shared::errors::Error` values, so they mean the
 same thing in every contract.
 
 | Code | Error | When the escrow returns it |

@@ -1,4 +1,4 @@
-# astroid-treasury
+# Baobab-treasury
 
 Treasury contract — custody for organizational funds with policy + budget gates
 on every outflow.
@@ -85,5 +85,5 @@ Treasury.withdraw ──► PolicyClient (Policy contract)
                   ──► events::transfer_executed
 ```
 
-Both dependencies use the typed interfaces in `astroid-interfaces` so the
+Both dependencies use the typed interfaces in `Baobab-interfaces` so the
 workspace graph stays acyclic.

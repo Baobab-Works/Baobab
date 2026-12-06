@@ -1,6 +1,6 @@
 [package]
-name = "astroid-wallet"
-description = "Astroid Wallet contract: programmable, stateful custody wallets with freeze/pause/archive lifecycle."
+name = "Baobab-wallet"
+description = "Baobab Wallet contract: programmable, stateful custody wallets with freeze/pause/archive lifecycle."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -15,8 +15,8 @@ doctest = false
 
 [dependencies]
 soroban-sdk = { workspace = true }
-astroid-shared = { workspace = true }
-astroid-interfaces = { workspace = true }
+Baobab-shared = { workspace = true }
+Baobab-interfaces = { workspace = true }
 
 [dev-dependencies]
 soroban-sdk = { workspace = true, features = ["testutils"] }

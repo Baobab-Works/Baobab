@@ -18,17 +18,17 @@
 //! internally (panicking on error), so the violation tests use `try_*`
 //! variants and assert on the deterministic [`Error`] codes.
 
-use astroid_budget::{BudgetContract, BudgetContractClient, Period};
-use astroid_escrow::{EscrowContract, EscrowContractClient, EscrowState, ReleaseConditionConfig};
-use astroid_multisig::{MultiSigContract, MultiSigContractClient, SignerWeight};
-use astroid_policy::{PolicyContract, PolicyContractClient};
-use astroid_proposal::{ProposalContract, ProposalContractClient, ProposalState, ProposalTiming};
-use astroid_registry::{RegistryContract, RegistryContractClient};
-use astroid_shared::errors::Error;
-use astroid_shared::types::{AssetAmount, ModuleKind, ResourceState};
-use astroid_treasury::{TreasuryContract, TreasuryContractClient};
-use astroid_wallet::access::Role;
-use astroid_wallet::{BatchAction, ContractCall, WalletContract, WalletContractClient};
+use Baobab_budget::{BudgetContract, BudgetContractClient, Period};
+use Baobab_escrow::{EscrowContract, EscrowContractClient, EscrowState, ReleaseConditionConfig};
+use Baobab_multisig::{MultiSigContract, MultiSigContractClient, SignerWeight};
+use Baobab_policy::{PolicyContract, PolicyContractClient};
+use Baobab_proposal::{ProposalContract, ProposalContractClient, ProposalState, ProposalTiming};
+use Baobab_registry::{RegistryContract, RegistryContractClient};
+use Baobab_shared::errors::Error;
+use Baobab_shared::types::{AssetAmount, ModuleKind, ResourceState};
+use Baobab_treasury::{TreasuryContract, TreasuryContractClient};
+use Baobab_wallet::access::Role;
+use Baobab_wallet::{BatchAction, ContractCall, WalletContract, WalletContractClient};
 use soroban_sdk::{
     testutils::{Address as _, Ledger},
     token, vec, Address, BytesN, Env, IntoVal, String, Symbol, Val, Vec,
@@ -982,11 +982,11 @@ fn treasury_batch_payout_is_policy_gated_and_atomic() {
 
     let payees = vec![
         &h.env,
-        astroid_shared::types::Payment {
+        Baobab_shared::types::Payment {
             recipient: Address::generate(&h.env),
             amount: 2_000,
         },
-        astroid_shared::types::Payment {
+        Baobab_shared::types::Payment {
             recipient: Address::generate(&h.env),
             amount: 3_000,
         },
@@ -1003,11 +1003,11 @@ fn treasury_batch_payout_is_policy_gated_and_atomic() {
     // A batch whose per-leg amount breaches the policy cap is rejected whole.
     let too_big = vec![
         &h.env,
-        astroid_shared::types::Payment {
+        Baobab_shared::types::Payment {
             recipient: Address::generate(&h.env),
             amount: 2_000,
         },
-        astroid_shared::types::Payment {
+        Baobab_shared::types::Payment {
             recipient: Address::generate(&h.env),
             amount: 20_000,
         },

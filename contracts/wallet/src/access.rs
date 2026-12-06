@@ -1,7 +1,7 @@
 //! Role-based access control for wallet actions.
 //!
 //! Wallet actions used to be gated on a single "is the caller the owner?"
-//! check, which cannot express the operational hierarchies Astroid runs on: an
+//! check, which cannot express the operational hierarchies Baobab runs on: an
 //! organization owner, the human managers acting on its behalf, the autonomous
 //! agents executing routine spends, and read-only auditors are all distinct
 //! principals with distinct powers over the same wallet.
@@ -20,8 +20,8 @@
 //! The wallet's `owner` is implicitly [`Role::Admin`] and cannot be demoted, so
 //! a wallet can never be locked out of its own administration by a bad grant.
 
-use astroid_shared::constants::{PERSISTENT_BUMP_AMOUNT, PERSISTENT_LIFETIME_THRESHOLD};
-use astroid_shared::errors::Error;
+use Baobab_shared::constants::{PERSISTENT_BUMP_AMOUNT, PERSISTENT_LIFETIME_THRESHOLD};
+use Baobab_shared::errors::Error;
 use soroban_sdk::{contracttype, symbol_short, Address, Env, Symbol};
 
 /// A principal's role on a specific wallet.

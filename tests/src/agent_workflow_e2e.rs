@@ -18,17 +18,17 @@
 //! emitted only for the spend that actually settles. A constrained spend is
 //! rejected with the gate's own deterministic error and moves nothing.
 
-use astroid_budget::{BudgetContract, BudgetContractClient, Period};
-use astroid_escrow::EscrowContract;
-use astroid_multisig::{MultiSigContract, MultiSigContractClient, SignerWeight};
-use astroid_policy::{PolicyContract, PolicyContractClient};
-use astroid_proposal::{ProposalContract, ProposalContractClient};
-use astroid_registry::{RegistryContract, RegistryContractClient};
-use astroid_shared::errors::Error;
-use astroid_shared::types::ModuleKind;
-use astroid_treasury::{TreasuryContract, TreasuryContractClient};
-use astroid_wallet::access::Role;
-use astroid_wallet::{WalletContract, WalletContractClient};
+use Baobab_budget::{BudgetContract, BudgetContractClient, Period};
+use Baobab_escrow::EscrowContract;
+use Baobab_multisig::{MultiSigContract, MultiSigContractClient, SignerWeight};
+use Baobab_policy::{PolicyContract, PolicyContractClient};
+use Baobab_proposal::{ProposalContract, ProposalContractClient};
+use Baobab_registry::{RegistryContract, RegistryContractClient};
+use Baobab_shared::errors::Error;
+use Baobab_shared::types::ModuleKind;
+use Baobab_treasury::{TreasuryContract, TreasuryContractClient};
+use Baobab_wallet::access::Role;
+use Baobab_wallet::{WalletContract, WalletContractClient};
 use soroban_sdk::testutils::{Address as _, Events};
 use soroban_sdk::{symbol_short, token, vec, Address, BytesN, Env, IntoVal, String, Symbol, Val};
 

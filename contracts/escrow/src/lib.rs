@@ -1,5 +1,5 @@
 #![no_std]
-//! # Astroid Escrow Contract
+//! # Baobab Escrow Contract
 //!
 //! Temporary custody: `Sender → Escrow → (conditions) → Recipient`.
 //! Escrows are used for milestone payments, freelancer work, agent-to-agent
@@ -141,7 +141,7 @@
 //! The check is the same [`Error::AssetNotAuthorized`] code the treasury
 //! whitelist, the budget asset registry and the policy asset whitelist report,
 //! so one handler covers a "this token is not usable here" refusal across every
-//! Astroid contract. Approval is a persistent flag per token address, so a
+//! Baobab contract. Approval is a persistent flag per token address, so a
 //! deposit check costs one read no matter how large the whitelist is.
 //!
 //! Revoking a token stops it being escrowed *going forward* only: escrows that
@@ -160,16 +160,16 @@ pub use storage::{
     ReleaseSchedule, ReleaseType,
 };
 
-use astroid_interfaces::{EscrowInterface, UpgradeableInterface};
-use astroid_shared::constants::{
+use Baobab_interfaces::{EscrowInterface, UpgradeableInterface};
+use Baobab_shared::constants::{
     INSTANCE_BUMP_AMOUNT, INSTANCE_LIFETIME_THRESHOLD, MAX_ESCROW_ASSETS, MAX_SIGNERS,
     PERSISTENT_BUMP_AMOUNT, PERSISTENT_LIFETIME_THRESHOLD,
 };
-use astroid_shared::errors::{Error, MilestoneError};
-use astroid_shared::events::{self, ContractEvent};
-use astroid_shared::math::{checked_add, checked_div, checked_mul, checked_sub};
-use astroid_shared::types::AssetAmount;
-use astroid_shared::validation::require_positive_amount;
+use Baobab_shared::errors::{Error, MilestoneError};
+use Baobab_shared::events::{self, ContractEvent};
+use Baobab_shared::math::{checked_add, checked_div, checked_mul, checked_sub};
+use Baobab_shared::types::AssetAmount;
+use Baobab_shared::validation::require_positive_amount;
 use soroban_sdk::xdr::ToXdr;
 use soroban_sdk::{
     contract, contractimpl, contracttype, symbol_short, token, vec, Address, Bytes, BytesN, Env,
@@ -2669,14 +2669,14 @@ impl UpgradeableInterface for EscrowContract {
         admin: Address,
         registry: Address,
     ) -> Result<(), Error> {
-        astroid_interfaces::upgrade::set_authority(&env, &caller, &admin, &registry)
+        Baobab_interfaces::upgrade::set_authority(&env, &caller, &admin, &registry)
     }
 
     /// Read the recorded upgrade authority.
     fn get_upgrade_authority(
         env: Env,
-    ) -> Result<astroid_interfaces::upgrade::UpgradeAuthority, Error> {
-        astroid_interfaces::upgrade::get_authority(&env)
+    ) -> Result<Baobab_interfaces::upgrade::UpgradeAuthority, Error> {
+        Baobab_interfaces::upgrade::get_authority(&env)
     }
 
     /// Replace this contract's code with `wasm_hash`.
@@ -2685,10 +2685,10 @@ impl UpgradeableInterface for EscrowContract {
     /// `wasm_hash` must be approved for `ModuleKind::Escrow` in the registry.
     /// Any other outcome leaves the contract running its current code.
     fn upgrade(env: Env, caller: Address, wasm_hash: soroban_sdk::BytesN<32>) -> Result<(), Error> {
-        astroid_interfaces::upgrade::perform(
+        Baobab_interfaces::upgrade::perform(
             &env,
             &caller,
-            astroid_shared::types::ModuleKind::Escrow,
+            Baobab_shared::types::ModuleKind::Escrow,
             wasm_hash,
         )
     }

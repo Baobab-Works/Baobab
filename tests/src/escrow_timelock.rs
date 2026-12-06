@@ -1,6 +1,6 @@
-use astroid_escrow::{EscrowContract, EscrowContractClient, EscrowState};
-use astroid_shared::errors::Error;
-use astroid_shared::types::AssetAmount;
+use Baobab_escrow::{EscrowContract, EscrowContractClient, EscrowState};
+use Baobab_shared::errors::Error;
+use Baobab_shared::types::AssetAmount;
 use soroban_sdk::testutils::{Address as _, Ledger};
 use soroban_sdk::{token, vec, Address, Env, String, Vec};
 use soroban_sdk::{
@@ -119,8 +119,8 @@ fn scheduled_release_verifies_the_clock_across_the_boundary() {
     // configured release time, not before and not after it starts failing for
     // expiry.
     let h = setup(10_000);
-    let schedule = astroid_escrow::ReleaseSchedule {
-        release_type: astroid_escrow::ReleaseType::Cliff,
+    let schedule = Baobab_escrow::ReleaseSchedule {
+        release_type: Baobab_escrow::ReleaseType::Cliff,
         start_time: START,
         cliff_time: START + 500,
         end_time: START + 500,
@@ -158,8 +158,8 @@ fn linear_schedule_release_cannot_exceed_the_vested_amount() {
     // over-vested portion is refused with the same early-release code until
     // enough time has passed.
     let h = setup(10_000);
-    let schedule = astroid_escrow::ReleaseSchedule {
-        release_type: astroid_escrow::ReleaseType::Linear,
+    let schedule = Baobab_escrow::ReleaseSchedule {
+        release_type: Baobab_escrow::ReleaseType::Linear,
         start_time: START,
         cliff_time: START + 200,
         end_time: START + 1_000,
@@ -212,7 +212,7 @@ fn test_escrow_time_lock_and_refund() {
 
     token::StellarAssetClient::new(&env, &asset).mint(&sender, &amount);
 
-    let assets = vec![&env, astroid_shared::types::AssetAmount { asset: asset.clone(), amount }];
+    let assets = vec![&env, Baobab_shared::types::AssetAmount { asset: asset.clone(), amount }];
     let deadline = 2_000;
     let grace_period = 0;
 

@@ -1,4 +1,4 @@
-//! `#[contracttype]` values reused across multiple Astroid contracts.
+//! `#[contracttype]` values reused across multiple Baobab contracts.
 //!
 //! Contract-specific storage structs live in each contract crate; this module
 //! only holds vocabulary shared by more than one contract so that the schema
@@ -84,7 +84,7 @@ pub struct ModuleInfo {
     pub deprecated: bool,
 }
 
-/// An organization-scoped identifier. Astroid is multi-tenant, so most records
+/// An organization-scoped identifier. Baobab is multi-tenant, so most records
 /// are keyed by the organization they belong to.
 #[contracttype]
 #[derive(Clone, Debug, Eq, PartialEq)]

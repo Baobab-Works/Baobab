@@ -1,7 +1,7 @@
 # Security rules for anyone merging code here (AI agents and humans)
 
 In November 2026 pull requests carrying malware were merged into two sibling
-repositories (`astroid-api` and `astroid-web`). In `astroid-api` an AI coding
+repositories (`Baobab-api` and `Baobab-web`). In `Baobab-api` an AI coding
 agent forward-ported and merged an infected PR, and the payload ran in that
 agent's machine and in CI. Both repositories were removed from the Drips
 Stellar Wave. These rules apply to every agent and tool (Claude, Codex,

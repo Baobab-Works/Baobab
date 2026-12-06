@@ -6,7 +6,7 @@
 //! proposal, and the wallet executes the resulting value movement. Defining the
 //! state here — rather than letting each contract grow its own copy — keeps one
 //! source of truth for the on-chain encoding, so off-chain indexers and the
-//! Astroid backend decode the same `u32` discriminant no matter who answers.
+//! Baobab backend decode the same `u32` discriminant no matter who answers.
 //!
 //! ## Lifecycle
 //!
@@ -39,10 +39,10 @@
 //! | A prerequisite proposal has not executed         | [`Error::PrerequisiteNotMet`]   |
 //! | Approve / execute a defeated proposal            | [`Error::ProposalDefeated`]     |
 
-use astroid_shared::errors::Error;
+use Baobab_shared::errors::Error;
 use soroban_sdk::{contractclient, contracttype, Env, Vec};
 
-/// Canonical lifecycle state of an Astroid proposal.
+/// Canonical lifecycle state of an Baobab proposal.
 ///
 /// Discriminants are explicit and stable: they are the `ScVal::U32` value the
 /// contract stores and every cross-contract client decodes. Adding a state is
@@ -167,7 +167,7 @@ impl ProposalState {
     }
 }
 
-/// Proposal status-query surface. Other contracts (and the Astroid backend)
+/// Proposal status-query surface. Other contracts (and the Baobab backend)
 /// use it to drive a proposal through its lifecycle without depending on the
 /// proposal crate at compile time.
 ///

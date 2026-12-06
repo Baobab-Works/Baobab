@@ -1,7 +1,8 @@
 # Security Policy
 
-Baobab is financial infrastructure for autonomous AI agents. We take security
-seriously and appreciate responsible disclosure.
+Baobab is permanent endowments on Stellar: donors give USDC, the principal is
+locked on-chain, and only the yield is ever distributed to grants. We take
+security seriously and appreciate responsible disclosure.
 
 ## Supported Versions
 
@@ -13,7 +14,7 @@ latest release.
 
 **Do not open a public GitHub issue for security reports.**
 
-Email `security@Baobab.dev` with:
+Email `security@baobab.dev` with:
 
 - A description of the vulnerability and its impact
 - Steps to reproduce (proof of concept if possible)
@@ -32,6 +33,9 @@ timeline within five business days.
   The backend subscribes to these to maintain consistency.
 - **No external dependencies.** Contracts must not rely on untrusted external
   calls. All data flows through the Registry contract.
+- **Principal is untouchable.** No distribution may spend more than
+  `total_value − principal`; winding down the principal requires a trustee
+  supermajority and a public timelock.
 - **Storage minimization.** Only store what must be trusted by everyone. Never
   store AI reasoning, analytics, or any off-chain data.
 

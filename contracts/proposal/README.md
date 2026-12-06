@@ -2,7 +2,7 @@
 
 ## Overview
 
-The proposal contract coordinates execution flows between multisig approvals and contract calls. It represents an action awaiting approval and drives it through the lifecycle defined in PRD Doc 7 §Proposal:
+The proposal contract coordinates execution flows between multisig approvals and contract calls. It represents an action awaiting approval and drives it through the lifecycle defined below:
 
 ```
 Created ─▶ Pending ─▶ Approved ─▶ Executed
@@ -287,14 +287,14 @@ All proposal functionality is tested in `contracts/proposal/src/test.rs`. The te
 Run proposal tests with:
 
 ```bash
-cargo test -p Baobab-contract -- proposal
+cargo test -p Baobab-proposal
 ```
 
 The full workspace test suite (`cargo test --workspace`) also exercises the proposal contract through integration tests in other crates (wallet, multisig, treasury, budget).
 
 ## Further Reading
 
-- [PRD Doc 7](https://prd.Baobab.dev/7) — authoritative smart‑contract architecture
+- `docs/` — design notes, threat model and invariants
 - [`Baobab-shared::math`] — checked arithmetic helpers
 - [`Baobab-shared::events`] — standardized event emission
 - [`Baobab-shared::errors`] — deterministic error code table

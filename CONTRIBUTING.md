@@ -1,14 +1,15 @@
 # Contributing to Baobab Contracts
 
-Thanks for your interest in improving the smart contracts for Baobab — the
-Financial Operating System for autonomous AI agents on Stellar. We develop in
-the open and welcome issues, discussion, and pull requests.
+Thanks for your interest in improving the smart contracts for Baobab — permanent
+endowments on Stellar, where donor principal is locked and only the yield is
+distributed to community grants. We develop in the open and welcome issues,
+discussion, and pull requests.
 
 ## Getting started
 
 ```bash
-git clone https://github.com/BaobabX556/Baobab-contract.git
-cd Baobab-contract
+git clone https://github.com/baobab-labs/baobab.git
+cd baobab
 cargo build                                     # build all contracts
 cargo test                                      # run the test suites
 stellar contract build                          # build optimized WASM
@@ -23,6 +24,8 @@ shared libraries and interface definitions.
   Never store AI reasoning, chat history, analytics, or UI state.
 - **Verify, don't think.** Backend computes → Contract verifies → Execute.
   Contracts never make subjective decisions.
+- **Protect the principal.** Every value-moving path must leave
+  `total_value − principal` as the only spendable surplus.
 - **Deterministic error codes.** Every error type is a named constant
   (`INSUFFICIENT_FUNDS`, `POLICY_DENIED`, `BUDGET_EXCEEDED`, etc.).
 - **Conventional Commits.** `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`.
@@ -41,7 +44,6 @@ shared libraries and interface definitions.
 ## Branch strategy
 
 `main` is always releasable. Use `feature/*` and `fix/*` branches and open PRs
-against `main`. See the PRD (Document 3) for the full branching model.
+against `main`.
 
 By contributing you agree that your contributions are licensed under the MIT License.
-..

@@ -1,148 +1,271 @@
-# astroid-contract
+<div align="center">
 
-[![CI](https://github.com/ASTROIDX556/astroid-contract/actions/workflows/ci.yml/badge.svg)](https://github.com/ASTROIDX556/astroid-contract/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Stellar](https://img.shields.io/badge/Built%20on-Stellar%20Soroban-7C3AED)](https://stellar.org)
-[![Drips Wave](https://img.shields.io/badge/Drips-Stellar%20Wave-blue)](https://www.drips.network/wave/stellar)
+# 🌳 Baobab
 
-> Soroban smart contracts — the **on-chain backbone** of Astroid, the Financial Operating System for autonomous AI agents on Stellar. Built for the [Drips Stellar Wave Program](https://www.drips.network/wave/stellar).
+**Permanent endowments on Stellar.**
+Give once. The principal stays. The yield funds good work forever.
 
-Eight production-grade Soroban contracts that form the protocol layer of Astroid: a system that lets AI agents spend real funds on-chain only within cryptographically-enforced governance rules set by human organizations.
+[![Built on Stellar](https://img.shields.io/badge/built%20on-Stellar-000000?logo=stellar)](https://stellar.org)
+[![Soroban](https://img.shields.io/badge/contracts-Soroban%20%7C%20Rust-orange)](https://soroban.stellar.org)
+[![NestJS](https://img.shields.io/badge/api-NestJS-E0234E?logo=nestjs)](https://nestjs.com)
+[![Next.js](https://img.shields.io/badge/web-Next.js-000000?logo=nextdotjs)](https://nextjs.org)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+</div>
+
+---
+
+## What is Baobab?
+
+The baobab is called the tree of life: it stores water for years and keeps giving
+long after other trees give up. **Baobab** brings that idea to giving.
+
+A community, school, alumni group, congregation or foundation creates an
+**endowment**. Donors give USDC into it. The **principal is locked** and put to
+work in a yield source. Only the **yield** can ever be spent, and it is paid out
+to scholarships, clinics or community projects through grants that trustees
+approve.
+
+Everything happens on Soroban, so anyone can verify that the principal has never
+been touched.
+
+## The core guarantee
+
+```
+spendable = total_value − principal
+```
+
+The contracts enforce this on every distribution. No trustee, admin or keeper
+can move more than the surplus. Withdrawing principal requires a supermajority of
+trustees plus a public timelock.
+
+## Why Stellar?
+
+- **Near-zero fees** make small recurring gifts and frequent yield harvests practical.
+- **USDC** keeps endowment value stable and easy to understand for donors.
+- **Soroban** makes the principal-protection rule transparent and auditable.
+- Communities in emerging markets already organize around shared funds and long-term giving.
+
+## How it works
+
+1. **Trustees create an endowment** with a name, trustee set, approval threshold and allocation rules (for example 70% grants, 20% operations, 10% reinvested).
+2. **Donors give USDC.** Each gift is added to the locked principal and appears as a ring on the endowment's public timeline.
+3. The principal sits in a **yield adapter** and earns yield.
+4. Each epoch, the **keeper** calls `harvest` and `distribute`. Only the surplus is split per the allocation rules.
+5. Trustees **approve grants**, and recipients claim what has accrued.
+6. Donors and the public can follow **impact reports** and verify balances at any time.
+
+## Features
+
+- 🔒 **Principal protection** enforced by an on-chain invariant
+- 🌱 **Endowment factory** so any community can start one
+- 🔌 **Pluggable yield adapters** for different yield sources
+- 🧑‍🏫 **Trustee governance** with m-of-n approvals for grants and settings
+- 🎓 **Grant distributor** with schedules, pausing and recipient claims
+- 🪵 **Growth rings**: a public timeline of every donation
+- 🧾 **Donor receipts** and yearly giving summaries
+- 📈 **Impact reports** for each endowment
+- 🔍 **SEO-friendly public pages** so endowments can be shared and found
+- 🔐 **Wallet login** with Freighter, xBull and Albedo (SEP-10)
 
 ## Architecture
 
+```mermaid
+flowchart LR
+    D[Donor / Trustee] --> W[Next.js Web App]
+    W -->|sign tx| FW[Stellar Wallet]
+    FW --> RPC[Soroban RPC]
+    RPC --> C[(Baobab Contracts - Rust/Soroban)]
+    W -->|REST| API[NestJS API]
+    API -->|index events| RPC
+    K[Keeper cron] -->|harvest / distribute| RPC
+    API --> DB[(PostgreSQL)]
+    C --- A[Yield Adapter]
+    C --- T[USDC / SEP-41 Token]
 ```
-Registry ──► Wallet ──► Treasury
-    │             └──► Budget
-    │             └──► Policy
-    │             └──► Escrow
-    └──► Multisig ──► Proposal
+
+## Repository layout
+
+This is a monorepo. Contracts use a Cargo workspace, and the API and web app use
+npm workspaces.
+
+```
+baobab/
+├── contracts/                # Rust / Soroban workspace
+│   ├── endowment-factory/    # Creates endowments with trustees and rules
+│   ├── endowment-vault/      # Principal, donations, harvest, distribution
+│   ├── yield-adapter/        # Pluggable interface to yield sources
+│   └── grant-distributor/    # Grants, schedules and recipient claims
+├── apps/
+│   ├── api/                  # NestJS backend
+│   │   └── src/
+│   │       ├── auth/         # SEP-10 challenge and sessions
+│   │       ├── endowments/   # Endowment list, details, rules
+│   │       ├── donations/    # Donations, donor history, receipts
+│   │       ├── grants/       # Grants, approvals, claims
+│   │       ├── indexer/      # Soroban event ingestion
+│   │       ├── keeper/       # Scheduled harvest and distribute jobs
+│   │       ├── reports/      # Impact reports and summaries
+│   │       └── notifications/
+│   └── web/                  # Next.js (App Router) frontend
+│       └── src/
+│           ├── app/          # Routes
+│           ├── components/   # GrowthRings, YieldChart, DonateForm, GrantCard
+│           └── hooks/        # useWallet, useEndowment, useDonate
+├── packages/
+│   └── shared/               # Shared TypeScript types and contract bindings
+├── scripts/                  # Deploy and dev scripts
+├── docs/                     # Design notes, threat model, invariants
+├── docker-compose.yml
+├── Cargo.toml                # Cargo workspace
+├── package.json              # npm workspaces
+└── README.md
 ```
 
-**Deployment order:** `registry → wallet → treasury → multisig → proposal → budget → policy → escrow`
+## Smart contract interface (summary)
 
-## Contracts
+```rust
+// endowment-factory
+fn create_endowment(env, creator, token, name_hash, trustees, threshold,
+                    allocation, epoch_length) -> Address;
 
-| Contract | WASM | Responsibility |
-|---|---|---|
-| **Registry** | `astroid_registry.wasm` | Single source of truth. Stores org owners, module addresses, and the version upgrade map. |
-| **Wallet** | `astroid_wallet.wasm` | Per-org Stellar wallet. Holds funds, enforces policy before any transfer. |
-| **Treasury** | `astroid_treasury.wasm` | Organization treasury. Manages asset pools and allocation to wallets. |
-| **Multisig** | `astroid_multisig.wasm` | k-of-n threshold signing. Guards high-value transactions requiring multiple approvals. |
-| **Proposal** | `astroid_proposal.wasm` | Approval proposal lifecycle (create → approve/reject → execute/cancel/expire). |
-| **Budget** | `astroid_budget.wasm` | Spending limits per time period. Tracks consumption and blocks over-limit transfers. |
-| **Policy** | `astroid_policy.wasm` | Pluggable transfer rule engine. Checks every transfer against registered policy modules. |
-| **Escrow** | `astroid_escrow.wasm` | Time-locked or condition-based fund escrow with release/refund/expire paths. |
+// endowment-vault
+fn donate(env, donor, amount);                  // adds to locked principal
+fn principal(env) -> i128;
+fn total_value(env) -> i128;                    // principal + unrealized yield
+fn harvest(env) -> i128;                        // permissionless, realizes yield
+fn distribute(env);                             // once per epoch, surplus only
+fn propose_wind_down(env, trustee, to);         // supermajority + timelock
 
-## Registry Contract — Public API
+// yield-adapter
+fn deposit(env, amount);
+fn withdraw(env, amount);
+fn total_value(env) -> i128;
 
-| Function | Auth | Description |
-|---|---|---|
-| `initialize(admin)` | — | One-time initialization. Sets the protocol admin. |
-| `register_org(caller, org, owner)` | Admin | Register an organization and its owner. |
-| `set_org_owner(caller, org, new_owner)` | Org owner or admin | Transfer org ownership. |
-| `register_module(caller, org, kind, address)` | Org owner or admin | Record a module address for an org. |
-| `remove_module(caller, org, kind)` | Org owner or admin | Remove a module registration. |
-| `register_version(caller, kind, version, address, wasm_hash)` | Admin | Record a contract version in the global upgrade map, bound to the WASM hash it runs. `wasm_hash` must be approved for `kind` (`add_approved_wasm`), else `Unauthorized`. Versions are immutable: re-registering a `(kind, version)` fails with `AlreadyExists`. Blocked while frozen. Emits `RegistryVersionRegistered`. |
-| `add_approved_wasm(caller, kind, wasm_hash)` / `remove_approved_wasm(...)` | Admin | Approve or revoke implementation code for a module kind. |
-| `get_version(kind, version)` | — | Look up an implementation address by version. |
-| `get_version_wasm(kind, version)` | — | Read the WASM hash a version is bound to. `NotFound` for unknown keys. |
-| `verify_version(kind, version, wasm_hash)` | — | Return the version's address only if it is bound to `wasm_hash` (`InvalidInput` on mismatch) and that hash is still approved (`Unauthorized` once revoked). `NotFound` for unknown keys. |
-| `get_latest(kind)` | — | Look up the latest implementation address for a module kind. |
-| `get_org_owner(org)` | — | Read the owner of an organization. |
-| `get_admin()` | — | Read the current protocol admin. |
-| `set_admin(caller, new_admin)` | Admin | Rotate the admin address. |
-| `lookup(org, kind)` | — | Interface method: resolve a module address for an org. |
-| `verify_owner(org, owner)` | — | Interface method: check if an address is the org owner. |
-| `get_modules_batch(ids)` | — | Interface method: resolve up to `MAX_REGISTRY_BATCH` (10) `(org, kind)` modules in one call. `result[i]` answers `ids[i]`; missing modules are `None`, deprecated ones are flagged. Oversized batches fail with `InvalidInput`. |
+// grant-distributor
+fn add_grant(env, trustee, recipient, amount_per_epoch, memo_hash) -> u64;
+fn approve_grant(env, grant_id, trustee);       // m-of-n
+fn claim(env, grant_id);                        // recipient claims accrued funds
+```
 
-## Tech Stack
+## API overview
 
-| Layer | Technology |
-|---|---|
-| Language | Rust (edition 2021) |
-| SDK | soroban-sdk 21.7.7 |
-| Build target | `wasm32v1-none` |
-| Build tool | Stellar CLI |
-| Test runner | `cargo test` (Soroban test environment) |
+| Method | Endpoint | Description |
+| ------ | -------- | ----------- |
+| POST | `/auth/challenge`, `/auth/verify` | SEP-10 wallet login |
+| GET | `/endowments` | List endowments with principal and yield stats |
+| GET | `/endowments/:id` | Details, trustees and allocation |
+| GET | `/endowments/:id/donations` | Donation history (growth rings) |
+| GET | `/endowments/:id/grants` | Active and past grants |
+| GET | `/endowments/:id/reports` | Impact reports |
+| GET | `/donors/:address/history` | A wallet's giving history |
 
-## Quick Start
+Swagger docs are served at `http://localhost:4000/docs`.
+
+## Getting started
+
+**Prerequisites:** Rust (stable) with the `wasm32v1-none` target, [`stellar-cli`](https://developers.stellar.org/docs/tools/cli), Node 20+ and Docker.
 
 ```bash
-# Prerequisites: Rust stable + Stellar CLI
-cargo install --locked stellar-cli
+# 1. Clone
+git clone https://github.com/baobab-labs/baobab.git && cd baobab
 
-# Build all contracts
+# 2. Build and test contracts
+cargo test
 stellar contract build
 
-# Run all tests
-cargo test --workspace
+# 3. Deploy to testnet
+stellar keys generate deployer --network testnet --fund
+./scripts/deploy-testnet.sh
 
-# Format check
-cargo fmt --check
+# 4. Install JS dependencies for the whole repo
+npm install
 
-# Lint
-cargo clippy --workspace -- -D warnings
+# 5. Start the database and API
+cp apps/api/.env.example apps/api/.env
+docker compose up -d db
+npm run db:migrate -w apps/api
+npm run dev -w apps/api
+
+# 6. Start the web app
+cp apps/web/.env.example apps/web/.env.local
+npm run dev -w apps/web
 ```
 
-## Deployment (Testnet)
+The API runs at `http://localhost:4000` and the web app at `http://localhost:3000`.
 
-```bash
-# 1. Generate and fund a deployer identity
-stellar keys generate alice --network testnet
-stellar keys fund alice --network testnet
+## Environment variables
 
-# 2. Deploy the registry (deploy other contracts in dependency order)
-stellar contract deploy \
-  --wasm target/wasm32v1-none/release/astroid_registry.wasm \
-  --source alice \
-  --network testnet
-# → Save the output Contract ID (C...)
-```
+**API (`apps/api/.env`)**
 
-**Deployed Registry (Testnet):** `CCUYI4DSYDNOQC377NFIU6K3GVRQ5VQ3MLTG2CUK5N2E7DUPCIJJC4H7`
+| Variable | Description |
+| -------- | ----------- |
+| `PORT` | Server port (default `4000`) |
+| `DATABASE_URL` | PostgreSQL connection string |
+| `STELLAR_NETWORK` | `testnet` or `mainnet` |
+| `SOROBAN_RPC_URL` | Soroban RPC endpoint |
+| `FACTORY_CONTRACT_ID` | Deployed endowment-factory contract ID |
+| `KEEPER_SECRET` | Key the keeper uses to submit harvest and distribute calls |
+| `SEP10_SIGNING_KEY` | Server key used to sign SEP-10 challenges |
+| `JWT_SECRET` | Secret for session tokens |
 
-## Workspace Structure
+**Web (`apps/web/.env.local`)**
 
-```
-astroid-contract/
-├── contracts/
-│   ├── registry/     # Protocol source of truth
-│   ├── wallet/       # Per-org Stellar wallet
-│   ├── treasury/     # Asset pool management
-│   ├── multisig/     # k-of-n threshold signing
-│   ├── proposal/     # Approval lifecycle
-│   ├── budget/       # Spending limits
-│   ├── policy/       # Transfer rule engine
-│   └── escrow/       # Time-locked escrow
-├── interfaces/       # Shared contract interface traits
-└── shared/           # Shared types, errors, constants, validation
-```
+| Variable | Description |
+| -------- | ----------- |
+| `NEXT_PUBLIC_API_URL` | Base URL of the API |
+| `NEXT_PUBLIC_STELLAR_NETWORK` | `testnet` or `mainnet` |
+| `NEXT_PUBLIC_SOROBAN_RPC_URL` | Soroban RPC endpoint |
+| `NEXT_PUBLIC_FACTORY_CONTRACT_ID` | Deployed endowment-factory contract ID |
 
-## Related Repositories
+## Useful commands
 
-| Repo | Description |
-|---|---|
-| [astroid-api](https://github.com/ASTROIDX556/astroid-api) | NestJS backend that calls these contracts |
-| [astroid-web](https://github.com/ASTROIDX556/astroid-web) | Next.js dashboard |
-| [astroid-sdk](https://github.com/ASTROIDX556/astroid-sdk) | TypeScript SDK and React hooks |
+| Command | Description |
+| ------- | ----------- |
+| `cargo test` | Run all contract tests |
+| `stellar contract build` | Build contracts to WASM |
+| `npm run dev -w apps/api` | Start the API in watch mode |
+| `npm run dev -w apps/web` | Start the web app |
+| `npm test --workspaces` | Run JS tests for api, web and shared |
+| `npm run lint --workspaces` | Lint all JS packages |
 
-## Maintainers
+## Roadmap
 
-| Name | GitHub | Contact |
-|---|---|---|
-| Astroid Team | [@ASTROIDX556](https://github.com/ASTROIDX556) | Open an issue or discussion |
+- [ ] Endowment factory and vault
+- [ ] Principal-protection invariant tests
+- [ ] Grant distributor with m-of-n approvals
+- [ ] NestJS indexer and harvest keeper
+- [ ] Next.js public endowment pages and donate flow
+- [ ] Trustee dashboard and recipient claims
+- [ ] Blend yield adapter
+- [ ] Donor receipts and impact reports
+- [ ] Wind-down with supermajority and timelock
+- [ ] Multi-token endowments
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). PRs require passing `cargo test`, `cargo fmt --check`, and `cargo clippy`.
+Baobab is built for the community. Contributions across the stack are welcome:
+
+- **Contracts:** invariant and property tests, yield adapters, rounding and epoch edge cases
+- **API:** indexer improvements, keeper reliability, reports and email templates
+- **Web:** components, charts, the growth-rings timeline, accessibility and mobile layouts
+- **Docs and testing:** guides, integration tests and CI improvements
+
+Look for the [`good first issue`](../../labels/good%20first%20issue) label, read
+[CONTRIBUTING.md](CONTRIBUTING.md), and join the conversation in
+[GitHub Discussions](../../discussions).
 
 ## Security
 
-These contracts are **unaudited**. Use on testnet only until a professional audit is completed. See [SECURITY.md](SECURITY.md) for the disclosure policy.
+The contracts are **unaudited** and for testnet use only. Please report
+vulnerabilities privately via [SECURITY.md](SECURITY.md). Never commit `.env`
+files or signing keys.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Released under the [MIT License](LICENSE).
 
-...
+<div align="center">
+<sub>Plant it once. Let it grow. 🌳</sub>
+</div>

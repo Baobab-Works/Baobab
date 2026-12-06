@@ -42,8 +42,8 @@
 //!   full verified tally as [`QuorumStatus`].
 
 use crate::storage::SignerWeight;
-use astroid_shared::auth::{self, WeightedSigner};
-use astroid_shared::errors::Error;
+use Baobab_shared::auth::{self, WeightedSigner};
+use Baobab_shared::errors::Error;
 use soroban_sdk::{contracttype, symbol_short, Address, Env, Symbol, Vec};
 
 /// Validates multisig threshold approvals by checking signer weights, duplicate signers,
@@ -258,5 +258,5 @@ pub fn verify_weight(
 /// so a stream of further approvals past the threshold does not re-announce a
 /// quorum that has already been reached.
 pub fn publish_threshold_met(env: &Env, category: Symbol, subject: u64, status: &QuorumStatus) {
-    astroid_shared::events::emit(env, category, symbol_short!("quorum"), (subject, *status));
+    Baobab_shared::events::emit(env, category, symbol_short!("quorum"), (subject, *status));
 }

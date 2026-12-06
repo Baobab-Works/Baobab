@@ -10,8 +10,8 @@ use soroban_sdk::{
     token, vec, Address, Bytes, BytesN, Env, IntoVal, String, Symbol, Val, Vec,
 };
 
-use astroid_shared::errors::{Error, MilestoneError};
-use astroid_shared::types::AssetAmount;
+use Baobab_shared::errors::{Error, MilestoneError};
+use Baobab_shared::types::AssetAmount;
 
 use crate::{
     EscrowContract, EscrowContractClient, EscrowState, MilestoneSpec, MilestoneStatus,
@@ -3151,7 +3151,7 @@ fn create_with_release_condition_rejects_bad_participant_sets() {
     let duplicated = vec![&h.env, one.get_unchecked(0), one.get_unchecked(0)];
     assert_eq!(try_create(&duplicated, 2), Err(Ok(Error::InvalidInput)));
     // Participant sets are capped for gas safety, like signer sets.
-    let too_many = counterparties(&h.env, astroid_shared::constants::MAX_SIGNERS + 1);
+    let too_many = counterparties(&h.env, Baobab_shared::constants::MAX_SIGNERS + 1);
     assert_eq!(try_create(&too_many, 1), Err(Ok(Error::TooManySigners)));
 
     // Nothing moved and nothing was written: the funder keeps every token.
@@ -3211,7 +3211,7 @@ fn escrows_without_a_condition_carry_no_release_condition() {
 // same code, same wire name, no ABI change. These tests pin the name, the
 // identity and the enforcement on both value-leaving release paths.
 
-use astroid_shared::errors::Error as SharedError;
+use Baobab_shared::errors::Error as SharedError;
 
 #[test]
 fn escrow_locked_alias_is_bit_identical_to_timelock_not_expired() {
@@ -3538,7 +3538,7 @@ fn settlement_events(
     h: &Harness,
     action: Symbol,
     id: u64,
-) -> std::vec::Vec<astroid_shared::events::EscrowSettlement> {
+) -> std::vec::Vec<Baobab_shared::events::EscrowSettlement> {
     use soroban_sdk::TryFromVal;
     let want: Vec<Val> = (soroban_sdk::symbol_short!("escrow"), action, id).into_val(&h.env);
     h.env
@@ -3547,7 +3547,7 @@ fn settlement_events(
         .iter()
         .filter(|(contract, topics, _)| *contract == h.client.address && *topics == want)
         .map(|(_, _, data)| {
-            astroid_shared::events::EscrowSettlement::try_from_val(&h.env, &data)
+            Baobab_shared::events::EscrowSettlement::try_from_val(&h.env, &data)
                 .expect("settlement payload decodes")
         })
         .collect()
@@ -3565,7 +3565,7 @@ fn assert_single_settlement(
     assert_eq!(found.len(), 1, "exactly one settlement event per call");
     assert_eq!(
         found[0],
-        astroid_shared::events::EscrowSettlement {
+        Baobab_shared::events::EscrowSettlement {
             escrow_id: id,
             recipient: recipient.clone(),
             amount,
@@ -3576,7 +3576,7 @@ fn assert_single_settlement(
 
 #[test]
 fn release_emits_standard_fund_released_event() {
-    use astroid_shared::events::{ESCROW_FUNDS_REFUNDED, ESCROW_FUNDS_RELEASED};
+    use Baobab_shared::events::{ESCROW_FUNDS_REFUNDED, ESCROW_FUNDS_RELEASED};
     let h = setup(10_000, 5_000);
     let id = create(&h, &two_assets(&h, 10_000, 5_000), START + 86_400, 0);
 
@@ -3598,7 +3598,7 @@ fn release_emits_standard_fund_released_event() {
 
 #[test]
 fn override_release_emits_standard_fund_released_event() {
-    use astroid_shared::events::ESCROW_FUNDS_RELEASED;
+    use Baobab_shared::events::ESCROW_FUNDS_RELEASED;
     let h = setup(5_000, 1_000);
     let kp1 = keypair(1);
     let kp2 = keypair(2);
@@ -3627,7 +3627,7 @@ fn override_release_emits_standard_fund_released_event() {
 
 #[test]
 fn refund_emits_standard_fund_refunded_event() {
-    use astroid_shared::events::{ESCROW_FUNDS_REFUNDED, ESCROW_FUNDS_RELEASED};
+    use Baobab_shared::events::{ESCROW_FUNDS_REFUNDED, ESCROW_FUNDS_RELEASED};
     let h = setup(5_000, 2_000);
     let id = create(&h, &two_assets(&h, 5_000, 2_000), START + 100, 0);
 
@@ -3641,7 +3641,7 @@ fn refund_emits_standard_fund_refunded_event() {
 
 #[test]
 fn cancel_emits_standard_fund_refunded_event() {
-    use astroid_shared::events::ESCROW_FUNDS_REFUNDED;
+    use Baobab_shared::events::ESCROW_FUNDS_REFUNDED;
     let h = setup(5_000, 0);
     let id = create(&h, &one_asset(&h, 5_000), START + 1_000, GRACE);
 
@@ -3652,7 +3652,7 @@ fn cancel_emits_standard_fund_refunded_event() {
 
 #[test]
 fn reclaim_emits_standard_fund_refunded_event() {
-    use astroid_shared::events::ESCROW_FUNDS_REFUNDED;
+    use Baobab_shared::events::ESCROW_FUNDS_REFUNDED;
     let h = setup(5_000, 0);
     let id = create(&h, &one_asset(&h, 5_000), START + 100, GRACE);
 
@@ -3665,7 +3665,7 @@ fn reclaim_emits_standard_fund_refunded_event() {
 
 #[test]
 fn refund_timelock_emits_standard_fund_refunded_event() {
-    use astroid_shared::events::ESCROW_FUNDS_REFUNDED;
+    use Baobab_shared::events::ESCROW_FUNDS_REFUNDED;
     let h = setup(4_000, 0);
     let id = h.client.create_timelock(
         &h.sender,
@@ -3684,7 +3684,7 @@ fn refund_timelock_emits_standard_fund_refunded_event() {
 
 #[test]
 fn refused_settlement_emits_no_fund_event() {
-    use astroid_shared::events::{ESCROW_FUNDS_REFUNDED, ESCROW_FUNDS_RELEASED};
+    use Baobab_shared::events::{ESCROW_FUNDS_REFUNDED, ESCROW_FUNDS_RELEASED};
     let h = setup(5_000, 0);
     let id = create(&h, &one_asset(&h, 5_000), START + 100, 0);
 
@@ -3904,7 +3904,7 @@ mod claim_refund_tests {
 
     #[test]
     fn claim_refund_emits_standard_settlement_refund_event() {
-        use astroid_shared::events::{ESCROW_FUNDS_REFUNDED, ESCROW_FUNDS_RELEASED};
+        use Baobab_shared::events::{ESCROW_FUNDS_REFUNDED, ESCROW_FUNDS_RELEASED};
         let h = setup(6_000, 0);
         let id = create(&h, &one_asset(&h, 6_000), START + 100, 0);
 
@@ -3918,7 +3918,7 @@ mod claim_refund_tests {
 
 #[test]
 fn standard_event_emission_release_and_refund_schemas() {
-    use astroid_shared::events::{EscrowSettlement, ESCROW_FUNDS_REFUNDED, ESCROW_FUNDS_RELEASED};
+    use Baobab_shared::events::{EscrowSettlement, ESCROW_FUNDS_REFUNDED, ESCROW_FUNDS_RELEASED};
 
     let h = setup(8_000, 2_000);
     let id = create(&h, &two_assets(&h, 8_000, 2_000), START + 500, 0);
@@ -4316,7 +4316,7 @@ mod cleanup_expired_tests {
 
 #[test]
 fn token_approval_emits_canonical_topics() {
-    use astroid_shared::events::topic;
+    use Baobab_shared::events::topic;
     use soroban_sdk::TryFromVal;
     let h = setup_unapproved(0, 0);
     h.client.approve_token(&h.admin, &h.asset_a);

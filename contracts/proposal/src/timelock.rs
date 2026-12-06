@@ -50,8 +50,8 @@
 //! reports [`Error::Overflow`] instead, so an unrepresentable deadline is a
 //! refusal, never a premature release.
 
-use astroid_shared::errors::Error;
-use astroid_shared::math::checked_add;
+use Baobab_shared::errors::Error;
+use Baobab_shared::math::checked_add;
 use soroban_sdk::{contracttype, Env};
 
 /// The verdict of the time-lock check for one proposal on the current ledger.

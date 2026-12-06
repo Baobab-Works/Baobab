@@ -10,10 +10,10 @@
 //! same flow is driven through deployed contract boundaries to prove the
 //! entrypoints decode correctly across crates.
 
-use astroid_interfaces::upgrade::UpgradeAuthority;
-use astroid_registry::{RegistryContractClient, RegistryRole};
-use astroid_shared::errors::Error;
-use astroid_shared::types::ModuleKind;
+use Baobab_interfaces::upgrade::UpgradeAuthority;
+use Baobab_registry::{RegistryContractClient, RegistryRole};
+use Baobab_shared::errors::Error;
+use Baobab_shared::types::ModuleKind;
 use soroban_sdk::testutils::Address as _;
 use soroban_sdk::{Address, BytesN, Env, String};
 
@@ -33,7 +33,7 @@ fn setup() -> UpgradeHarness {
     env.mock_all_auths();
 
     let admin = Address::generate(&env);
-    let registry_id = env.register_contract(None, astroid_registry::RegistryContract);
+    let registry_id = env.register_contract(None, Baobab_registry::RegistryContract);
     let registry = RegistryContractClient::new(&env, &registry_id);
     registry.initialize(&admin);
 
@@ -251,7 +251,7 @@ fn upgrade_authority_record_survives_the_new_flow() {
     // to the registry's own version table; make sure the registry contract
     // itself still serves it.
     let registry_id = h.registry.address;
-    let client = astroid_interfaces::UpgradeableClient::new(&h.env, &registry_id);
+    let client = Baobab_interfaces::UpgradeableClient::new(&h.env, &registry_id);
     assert_eq!(
         client.try_get_upgrade_authority(),
         Err(Ok(Error::NotInitialized))

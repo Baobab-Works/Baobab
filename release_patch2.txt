@@ -7,9 +7,9 @@
         if amount > budget.spent {
             return Err(Error::Underflow);
         }
-        budget.spent = astroid_shared::math::checked_sub(budget.spent, amount)?;
+        budget.spent = Baobab_shared::math::checked_sub(budget.spent, amount)?;
         Self::store(&env, &budget_id, &budget);
-        let capacity = astroid_shared::math::checked_add(budget.limit, budget.rollover_credit)?;
-        astroid_shared::math::checked_sub(capacity, budget.spent)
+        let capacity = Baobab_shared::math::checked_add(budget.limit, budget.rollover_credit)?;
+        Baobab_shared::math::checked_sub(capacity, budget.spent)
     }
 

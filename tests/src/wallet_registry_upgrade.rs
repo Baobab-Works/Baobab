@@ -5,10 +5,10 @@
 //! wallet code forward and whether the proposed Wasm is still approved, then
 //! swaps code only when both answers are positive.
 
-use astroid_registry::{RegistryContract, RegistryContractClient, RegistryRole};
-use astroid_shared::errors::Error;
-use astroid_shared::types::ModuleKind;
-use astroid_wallet::{WalletContract, WalletContractClient};
+use Baobab_registry::{RegistryContract, RegistryContractClient, RegistryRole};
+use Baobab_shared::errors::Error;
+use Baobab_shared::types::ModuleKind;
+use Baobab_wallet::{WalletContract, WalletContractClient};
 use soroban_sdk::testutils::Address as _;
 use soroban_sdk::{Address, Bytes, BytesN, Env, String};
 

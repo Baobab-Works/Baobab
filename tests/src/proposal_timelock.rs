@@ -13,10 +13,10 @@
 //! `timelock_status` views so a client can check before spending a
 //! transaction.
 
-use astroid_multisig::{MultiSigContract, MultiSigContractClient, SignerWeight};
-use astroid_proposal::{ProposalContract, ProposalContractClient, ProposalState, ProposalTiming};
-use astroid_shared::errors::Error;
-use astroid_shared::types::AssetAmount;
+use Baobab_multisig::{MultiSigContract, MultiSigContractClient, SignerWeight};
+use Baobab_proposal::{ProposalContract, ProposalContractClient, ProposalState, ProposalTiming};
+use Baobab_shared::errors::Error;
+use Baobab_shared::types::AssetAmount;
 use soroban_sdk::testutils::{Address as _, Ledger};
 use soroban_sdk::{token, vec, Address, Env, String, Vec};
 

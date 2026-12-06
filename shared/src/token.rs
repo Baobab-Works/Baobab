@@ -3,7 +3,7 @@
 //! A raw `token::TokenClient::transfer` traps the whole invocation when the
 //! token contract refuses (insufficient balance, overflowing recipient,
 //! missing auth, deauthorized trustline, ...), so the caller cannot tell the
-//! Astroid backend *why* a payment failed. These wrappers validate everything
+//! Baobab backend *why* a payment failed. These wrappers validate everything
 //! the protocol can check up front and then invoke the token through
 //! `try_transfer`, so every failure surfaces as a deterministic [`Error`]:
 //!

@@ -7,7 +7,7 @@
 //! ## Usage
 //!
 //! ```rust,ignore
-//! use astroid_shared::telemetry::log_execution_cost;
+//! use Baobab_shared::telemetry::log_execution_cost;
 //!
 //! // At the start of a function
 //! let start = env.ledger().timestamp();

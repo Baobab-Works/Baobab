@@ -1,14 +1,14 @@
-# Contributing to Astroid Contracts
+# Contributing to Baobab Contracts
 
-Thanks for your interest in improving the smart contracts for Astroid — the
+Thanks for your interest in improving the smart contracts for Baobab — the
 Financial Operating System for autonomous AI agents on Stellar. We develop in
 the open and welcome issues, discussion, and pull requests.
 
 ## Getting started
 
 ```bash
-git clone https://github.com/ASTROIDX556/astroid-contract.git
-cd astroid-contract
+git clone https://github.com/BaobabX556/Baobab-contract.git
+cd Baobab-contract
 cargo build                                     # build all contracts
 cargo test                                      # run the test suites
 stellar contract build                          # build optimized WASM

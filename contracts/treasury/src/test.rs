@@ -6,12 +6,12 @@ use soroban_sdk::{
     token, vec, Address, Env, IntoVal, String, Symbol, TryFromVal, Val, Vec,
 };
 
-use astroid_shared::constants::{
+use Baobab_shared::constants::{
     GOVERNANCE_GRACE_PERIOD, MAX_BATCH_PAYMENTS, MAX_PAUSE_DURATION, MAX_TIMELOCK_DELAY,
     MIN_TIMELOCK_DELAY,
 };
-use astroid_shared::errors::Error;
-use astroid_shared::types::Payment;
+use Baobab_shared::errors::Error;
+use Baobab_shared::types::Payment;
 
 use crate::{TreasuryContract, TreasuryContractClient};
 
@@ -1026,8 +1026,8 @@ fn set_guardian_rotates_pause_authority() {
 
 // --- Registry-verified callers and reentrancy lock (Issue #308) ---
 
-use astroid_registry::{RegistryContract, RegistryContractClient};
-use astroid_shared::types::ModuleKind;
+use Baobab_registry::{RegistryContract, RegistryContractClient};
+use Baobab_shared::types::ModuleKind;
 
 const GATED_ORG: &str = "vault-org";
 
@@ -3273,7 +3273,7 @@ fn sweep_without_recovery_address_or_with_duplicates_is_refused() {
 
 #[test]
 fn freeze_emits_canonical_tuple_and_typed_events() {
-    use astroid_shared::events::topic;
+    use Baobab_shared::events::topic;
     let h = setup("vault", 0);
     h.client.freeze(&h.multisig);
     let cat: Val = topic::TREASURY.into_val(&h.env);

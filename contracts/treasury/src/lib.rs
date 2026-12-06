@@ -1,6 +1,6 @@
 #![no_std]
 #![allow(clippy::too_many_arguments)]
-//! # Astroid Treasury Contract
+//! # Baobab Treasury Contract
 //!
 //! Custodies organizational funds and enforces governance on every outbound
 //! movement (PRD Doc 7 §Treasury). Every `withdraw` / `transfer` resolves the
@@ -12,7 +12,7 @@
 //! ```
 //!
 //! Cross-contract calls go through the typed clients generated from
-//! [`astroid_interfaces`], keeping the graph acyclic: `Treasury → {Policy, Budget}`.
+//! [`Baobab_interfaces`], keeping the graph acyclic: `Treasury → {Policy, Budget}`.
 //!
 //! ## Asset whitelist
 //!
@@ -200,17 +200,17 @@
 //! is refused for anyone but the multisig or owner
 //! ([`Error::EmergencySweepUnauthorized`]).
 
-use astroid_interfaces::{PolicyClient, RegistryClient, TreasuryInterface, UpgradeableInterface};
-use astroid_shared::constants::{
+use Baobab_interfaces::{PolicyClient, RegistryClient, TreasuryInterface, UpgradeableInterface};
+use Baobab_shared::constants::{
     GOVERNANCE_GRACE_PERIOD, INSTANCE_BUMP_AMOUNT, INSTANCE_LIFETIME_THRESHOLD, MAX_BATCH_PAYMENTS,
     MAX_PAUSE_DURATION, MAX_TIMELOCK_DELAY, MIN_TIMELOCK_DELAY, PERSISTENT_BUMP_AMOUNT,
     PERSISTENT_LIFETIME_THRESHOLD,
 };
-use astroid_shared::errors::Error;
-use astroid_shared::events;
-use astroid_shared::math::{checked_add_u64, safe_add, safe_div, safe_mul, safe_sub};
-use astroid_shared::types::{ModuleKind, Payment, ResourceState};
-use astroid_shared::validation::{
+use Baobab_shared::errors::Error;
+use Baobab_shared::events;
+use Baobab_shared::math::{checked_add_u64, safe_add, safe_div, safe_mul, safe_sub};
+use Baobab_shared::types::{ModuleKind, Payment, ResourceState};
+use Baobab_shared::validation::{
     require_non_empty, require_non_negative_amount, require_positive_amount, require_time_reached,
 };
 use soroban_sdk::{
@@ -311,10 +311,10 @@ pub struct Holding {
 }
 
 // The per-asset balance record the `balances` view answers with lives in
-// `astroid-shared` (Issue #293): it describes a custody balance rather than
+// `Baobab-shared` (Issue #293): it describes a custody balance rather than
 // anything treasury-specific, so it is defined once for the whole workspace and
-// re-exported here so `astroid_treasury::AssetBalance` keeps resolving.
-pub use astroid_shared::types::AssetBalance;
+// re-exported here so `Baobab_treasury::AssetBalance` keeps resolving.
+pub use Baobab_shared::types::AssetBalance;
 
 /// One approved asset's position, as reported by
 /// [`TreasuryContract::portfolio`]. All amounts are in the token's base units.
@@ -1452,7 +1452,7 @@ impl TreasuryContract {
         // Budget consumption — aborts if the envelope lacks headroom.
         let mut holding = Self::load_holding(env, asset);
         if let (Some(budget_addr), Some(budget_id)) = (&t.budget, &holding.budget_id) {
-            astroid_interfaces::BudgetClient::new(env, budget_addr)
+            Baobab_interfaces::BudgetClient::new(env, budget_addr)
                 .consume(caller, budget_id, &amount);
         }
 
@@ -1636,7 +1636,7 @@ impl TreasuryContract {
         // cross-contract call per recipient. `holding` was loaded by the
         // caller's pre-flight check and is re-checked below before debiting.
         if let (Some(budget_addr), Some(budget_id)) = (&t.budget, &holding.budget_id) {
-            astroid_interfaces::BudgetClient::new(env, budget_addr)
+            Baobab_interfaces::BudgetClient::new(env, budget_addr)
                 .consume(caller, budget_id, &total);
         }
 
@@ -2111,7 +2111,7 @@ impl TreasuryContract {
         // Execute withdrawal logic
         let mut holding = Self::load_holding(&env, &d.asset);
         if let (Some(budget_addr), Some(budget_id)) = (&t.budget, &holding.budget_id) {
-            astroid_interfaces::BudgetClient::new(&env, budget_addr)
+            Baobab_interfaces::BudgetClient::new(&env, budget_addr)
                 .consume(&caller, budget_id, &amount);
         }
 
@@ -2874,14 +2874,14 @@ impl UpgradeableInterface for TreasuryContract {
         admin: Address,
         registry: Address,
     ) -> Result<(), Error> {
-        astroid_interfaces::upgrade::set_authority(&env, &caller, &admin, &registry)
+        Baobab_interfaces::upgrade::set_authority(&env, &caller, &admin, &registry)
     }
 
     /// Read the recorded upgrade authority.
     fn get_upgrade_authority(
         env: Env,
-    ) -> Result<astroid_interfaces::upgrade::UpgradeAuthority, Error> {
-        astroid_interfaces::upgrade::get_authority(&env)
+    ) -> Result<Baobab_interfaces::upgrade::UpgradeAuthority, Error> {
+        Baobab_interfaces::upgrade::get_authority(&env)
     }
 
     /// Replace this contract's code with `wasm_hash`.
@@ -2890,10 +2890,10 @@ impl UpgradeableInterface for TreasuryContract {
     /// `wasm_hash` must be approved for `ModuleKind::Treasury` in the registry.
     /// Any other outcome leaves the contract running its current code.
     fn upgrade(env: Env, caller: Address, wasm_hash: soroban_sdk::BytesN<32>) -> Result<(), Error> {
-        astroid_interfaces::upgrade::perform(
+        Baobab_interfaces::upgrade::perform(
             &env,
             &caller,
-            astroid_shared::types::ModuleKind::Treasury,
+            Baobab_shared::types::ModuleKind::Treasury,
             wasm_hash,
         )
     }

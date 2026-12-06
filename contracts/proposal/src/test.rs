@@ -4,9 +4,9 @@ extern crate std;
 use crate::{
     timelock, ProposalContract, ProposalContractClient, ProposalState, ProposalTiming, VoteBars,
 };
-use astroid_multisig::{MultiSigContract, MultiSigContractClient, SignerWeight};
-use astroid_shared::constants::{MAX_DEPENDENCIES, MAX_PRUNE_BATCH, MAX_SIGNERS};
-use astroid_shared::errors::Error;
+use Baobab_multisig::{MultiSigContract, MultiSigContractClient, SignerWeight};
+use Baobab_shared::constants::{MAX_DEPENDENCIES, MAX_PRUNE_BATCH, MAX_SIGNERS};
+use Baobab_shared::errors::Error;
 use soroban_sdk::testutils::{Address as _, Events, Ledger};
 use soroban_sdk::{vec, Address, Env, IntoVal, String, Symbol, Val, Vec};
 
@@ -1481,7 +1481,7 @@ fn unrepresentable_grace_window_does_not_trap_cancellation() {
 // refund to prove a proposal settles exactly once, however often `execute` is
 // called.
 
-use astroid_shared::types::AssetAmount;
+use Baobab_shared::types::AssetAmount;
 use soroban_sdk::testutils::AuthorizedFunction;
 use soroban_sdk::token::{StellarAssetClient, TokenClient};
 
@@ -2004,7 +2004,7 @@ fn prune_expired_range_cleans_consecutive_records() {
 
 #[test]
 fn state_machine_admits_exactly_the_documented_edges() {
-    use astroid_interfaces::proposal::ProposalState as PS;
+    use Baobab_interfaces::proposal::ProposalState as PS;
 
     // Every legal edge of the lifecycle diagram.
     let legal = [
@@ -2060,7 +2060,7 @@ fn state_machine_admits_exactly_the_documented_edges() {
 
 #[test]
 fn terminal_states_have_no_outgoing_transitions() {
-    use astroid_interfaces::proposal::ProposalState as PS;
+    use Baobab_interfaces::proposal::ProposalState as PS;
 
     let all = [
         PS::Created,
@@ -2545,7 +2545,7 @@ fn a_late_approval_does_not_buy_a_fresh_cooling_off_window() {
 /// days of ledgers later instead of being archived out of the tally.
 #[test]
 fn early_approvals_still_count_after_many_ledgers() {
-    use astroid_shared::constants::DAY_IN_LEDGERS;
+    use Baobab_shared::constants::DAY_IN_LEDGERS;
     let h = setup_with_weights(&[1, 1, 1], 2, 0);
     let id = create(&h, 2, 1_000_000);
 
@@ -2592,7 +2592,7 @@ fn execution_refused_while_multisig_is_locked() {
 // Active → Passed / Defeated → Executed transitions.
 // ---------------------------------------------------------------------------
 
-use astroid_shared::events::ProposalTransition;
+use Baobab_shared::events::ProposalTransition;
 use soroban_sdk::TryFromVal;
 
 /// Every decoded `("proposal", "state", id)` transition published so far.

@@ -1,4 +1,4 @@
-# astroid-policy
+# Baobab-policy
 
 Policy contract: hash-verified enforcement of the financial rules that AI
 agents spend under.
@@ -296,7 +296,7 @@ All codes come from `shared/src/errors.rs`.
 ## Testing
 
 ```sh
-cargo test -p astroid-policy
+cargo test -p Baobab-policy
 ```
 
 Cross-contract coverage: `tests/src/policy_workflow.rs`,

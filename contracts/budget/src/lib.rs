@@ -1,6 +1,6 @@
 #![no_std]
 #![allow(clippy::too_many_arguments)]
-//! # Astroid Budget Contract
+//! # Baobab Budget Contract
 //!
 //! Enforces spending limits (PRD Doc 7 §Budget). Every spend calls
 //! [`BudgetContract::consume`], which debits the remaining allocation and
@@ -123,21 +123,21 @@
 //! | Caller is not the budget owner                              | [`Error::Unauthorized`]        | 3  |
 //! | Budget is frozen / archived                                 | [`Error::BudgetFrozen`] / [`Error::BudgetArchived`] | 41 / 42 |
 
-use astroid_interfaces::{BudgetInterface, UpgradeableInterface};
-use astroid_shared::constants::{
+use Baobab_interfaces::{BudgetInterface, UpgradeableInterface};
+use Baobab_shared::constants::{
     BPS_DENOMINATOR, INSTANCE_BUMP_AMOUNT, INSTANCE_LIFETIME_THRESHOLD, MAX_BATCH_TOKENS,
     PERSISTENT_BUMP_AMOUNT, PERSISTENT_LIFETIME_THRESHOLD,
 };
-use astroid_shared::errors::{BudgetError, Error};
-use astroid_shared::events::ContractEvent;
-use astroid_shared::math::{
+use Baobab_shared::errors::{BudgetError, Error};
+use Baobab_shared::events::ContractEvent;
+use Baobab_shared::math::{
     calculate_budget_rollover, safe_add, safe_mul, safe_percentage, safe_sub,
 };
-use astroid_shared::types::ResourceState;
-use astroid_shared::validation::{
+use Baobab_shared::types::ResourceState;
+use Baobab_shared::validation::{
     require_non_empty, require_non_negative_amount, require_positive_amount,
 };
-use astroid_shared::{constants, events};
+use Baobab_shared::{constants, events};
 use soroban_sdk::{contract, contractimpl, contracttype, symbol_short, Address, Env, String, Vec};
 
 /// The largest number of whole periods a single rollover may settle (Issue
@@ -1935,14 +1935,14 @@ impl UpgradeableInterface for BudgetContract {
         admin: Address,
         registry: Address,
     ) -> Result<(), Error> {
-        astroid_interfaces::upgrade::set_authority(&env, &caller, &admin, &registry)
+        Baobab_interfaces::upgrade::set_authority(&env, &caller, &admin, &registry)
     }
 
     /// Read the recorded upgrade authority.
     fn get_upgrade_authority(
         env: Env,
-    ) -> Result<astroid_interfaces::upgrade::UpgradeAuthority, Error> {
-        astroid_interfaces::upgrade::get_authority(&env)
+    ) -> Result<Baobab_interfaces::upgrade::UpgradeAuthority, Error> {
+        Baobab_interfaces::upgrade::get_authority(&env)
     }
 
     /// Replace this contract's code with `wasm_hash`.
@@ -1951,10 +1951,10 @@ impl UpgradeableInterface for BudgetContract {
     /// `wasm_hash` must be approved for `ModuleKind::Budget` in the registry.
     /// Any other outcome leaves the contract running its current code.
     fn upgrade(env: Env, caller: Address, wasm_hash: soroban_sdk::BytesN<32>) -> Result<(), Error> {
-        astroid_interfaces::upgrade::perform(
+        Baobab_interfaces::upgrade::perform(
             &env,
             &caller,
-            astroid_shared::types::ModuleKind::Budget,
+            Baobab_shared::types::ModuleKind::Budget,
             wasm_hash,
         )
     }

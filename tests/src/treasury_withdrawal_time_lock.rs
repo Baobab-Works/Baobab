@@ -31,12 +31,12 @@
 //! what the contract reads, so no case can accidentally pass by virtue of the
 //! host clock happening to be slow.
 
-use astroid_policy::{PolicyContract, PolicyContractClient};
-use astroid_registry::{RegistryContract, RegistryContractClient};
-use astroid_shared::constants::{GOVERNANCE_GRACE_PERIOD, MAX_TIMELOCK_DELAY, MIN_TIMELOCK_DELAY};
-use astroid_shared::errors::Error;
-use astroid_shared::types::{ModuleKind, Payment};
-use astroid_treasury::{TreasuryContract, TreasuryContractClient};
+use Baobab_policy::{PolicyContract, PolicyContractClient};
+use Baobab_registry::{RegistryContract, RegistryContractClient};
+use Baobab_shared::constants::{GOVERNANCE_GRACE_PERIOD, MAX_TIMELOCK_DELAY, MIN_TIMELOCK_DELAY};
+use Baobab_shared::errors::Error;
+use Baobab_shared::types::{ModuleKind, Payment};
+use Baobab_treasury::{TreasuryContract, TreasuryContractClient};
 use soroban_sdk::testutils::{Address as _, Ledger};
 use soroban_sdk::{token, Address, BytesN, Env, String, Vec};
 

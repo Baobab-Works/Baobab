@@ -1897,7 +1897,7 @@ struct DeclaredVariant {
 
 /// `UPPER_SNAKE_CASE`: ASCII capitals, digits and underscores, starting with a
 /// capital and free of leading, trailing or doubled underscores. This is the
-/// form the Astroid SDK, API and dashboard key their message catalogues off, so
+/// form the Baobab SDK, API and dashboard key their message catalogues off, so
 /// a variant whose wire name is `NotFound` instead of `NOT_FOUND` is a silent
 /// mismatch for every consumer of that catalogue.
 fn is_upper_snake_case(name: &str) -> bool {

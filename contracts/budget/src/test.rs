@@ -2,9 +2,9 @@
 extern crate std;
 
 use crate::{AssetSpend, Budget, BudgetContract, BudgetContractClient, Period};
-use astroid_shared::constants::MAX_BATCH_TOKENS;
-use astroid_shared::errors::{BudgetError, Error};
-use astroid_shared::types::ResourceState;
+use Baobab_shared::constants::MAX_BATCH_TOKENS;
+use Baobab_shared::errors::{BudgetError, Error};
+use Baobab_shared::types::ResourceState;
 use soroban_sdk::testutils::Events;
 use soroban_sdk::testutils::{Address as _, Ledger};
 use soroban_sdk::{vec, Address, Env, IntoVal, String, Symbol, Val, Vec};
@@ -433,7 +433,7 @@ fn get_missing_budget_fails_not_found() {
 
 const DAY: u64 = 86_400;
 const WEEK: u64 = 604_800;
-const MONTH: u64 = astroid_shared::constants::SECONDS_PER_MONTH;
+const MONTH: u64 = Baobab_shared::constants::SECONDS_PER_MONTH;
 
 /// Assert that the canonical `ContractEvent` with the given variant symbol was
 /// published during the test (single-topic event = the variant name).
@@ -4132,7 +4132,7 @@ fn seeded_percentage_of_limit_matches_exact_integer_math() {
 // ---------------------------------------------------------------------------
 
 use crate::WindowStatus;
-use astroid_shared::events::BudgetWindowRollover;
+use Baobab_shared::events::BudgetWindowRollover;
 use soroban_sdk::TryFromVal;
 
 /// `setup()` starts the ledger at 1_000; a daily budget allocated then has

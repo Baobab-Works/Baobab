@@ -1,4 +1,4 @@
-# astroid-budget
+# Baobab-budget
 
 Budget contract — time-windowed spending limits with rollover, deficit carryforward, and per-asset allowances.
 
@@ -99,7 +99,7 @@ Per-asset allowances (`set_budget_limit`) have independent windows. `check_and_r
 
 ## Error Codes
 
-All errors use the shared [`Error`] enum from `astroid-shared` (re-exported as `BudgetError` for budget-specific codes):
+All errors use the shared [`Error`] enum from `Baobab-shared` (re-exported as `BudgetError` for budget-specific codes):
 
 | Condition | Error Code |
 |-----------|------------|
@@ -165,7 +165,7 @@ The Treasury contract calls `BudgetClient::consume` before moving tokens. The bu
 Run the unit test suite:
 
 ```bash
-cargo test -p astroid-budget
+cargo test -p Baobab-budget
 ```
 
 Key test modules cover:

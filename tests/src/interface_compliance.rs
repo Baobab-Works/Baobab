@@ -1,6 +1,6 @@
 //! Interface compliance across the workspace.
 //!
-//! Every contract that claims to serve a shared trait from `astroid-interfaces`
+//! Every contract that claims to serve a shared trait from `Baobab-interfaces`
 //! is checked twice:
 //!
 //! 1. **At compile time** — generic `implements_*::<Contract>()` trait-bound
@@ -11,23 +11,23 @@
 //!    entrypoints decode the same arguments and canonical error codes the
 //!    shared client expects.
 
-use astroid_budget::BudgetContract;
-use astroid_escrow::EscrowContract;
-use astroid_interfaces::upgrade::UpgradeAuthority;
-use astroid_interfaces::{
+use Baobab_budget::BudgetContract;
+use Baobab_escrow::EscrowContract;
+use Baobab_interfaces::upgrade::UpgradeAuthority;
+use Baobab_interfaces::{
     BudgetClient, BudgetInterface, EscrowClient, EscrowInterface, MultisigClient,
     MultisigInterface, PolicyClient, PolicyInterface, ProposalClient, ProposalInterface,
     ProposalState, RegistryClient, RegistryInterface, TreasuryClient, TreasuryInterface,
     UpgradeableClient, UpgradeableInterface, WalletClient, INTERFACE_VERSION,
 };
-use astroid_multisig::{MultiSigContract, MultiSigContractClient, SignerWeight};
-use astroid_policy::PolicyContract;
-use astroid_proposal::{ProposalContract, ProposalTiming};
-use astroid_registry::{RegistryContract, RegistryContractClient};
-use astroid_shared::errors::Error;
-use astroid_shared::types::{AssetAmount, ModuleKind, ResourceState, WalletData};
-use astroid_treasury::{TreasuryContract, TreasuryContractClient};
-use astroid_wallet::WalletContract;
+use Baobab_multisig::{MultiSigContract, MultiSigContractClient, SignerWeight};
+use Baobab_policy::PolicyContract;
+use Baobab_proposal::{ProposalContract, ProposalTiming};
+use Baobab_registry::{RegistryContract, RegistryContractClient};
+use Baobab_shared::errors::Error;
+use Baobab_shared::types::{AssetAmount, ModuleKind, ResourceState, WalletData};
+use Baobab_treasury::{TreasuryContract, TreasuryContractClient};
+use Baobab_wallet::WalletContract;
 use soroban_sdk::testutils::Address as _;
 use soroban_sdk::{token, vec, Address, Env, String};
 
@@ -45,7 +45,7 @@ fn implements_escrow<T: EscrowInterface>() {}
 fn implements_upgradeable<T: UpgradeableInterface>() {}
 
 /// Never called at runtime: it exists so the trait bounds are checked by the
-/// compiler for every contract listed in the `astroid-interfaces` table.
+/// compiler for every contract listed in the `Baobab-interfaces` table.
 #[allow(dead_code)]
 fn interface_table_compiles() {
     implements_registry::<RegistryContract>();
@@ -86,7 +86,7 @@ fn wallet_serves_the_wallet_interface_client() {
     let owner = Address::generate(&env);
     let id = env.register_contract(None, WalletContract);
 
-    astroid_wallet::WalletContractClient::new(&env, &id).initialize(&admin);
+    Baobab_wallet::WalletContractClient::new(&env, &id).initialize(&admin);
 
     let wallet = WalletClient::new(&env, &id);
     let wallet_id = wallet.create_wallet(&owner);
@@ -153,14 +153,14 @@ fn registry_policy_and_budget_decode_canonical_errors() {
     let unknown = String::from_str(&env, "missing");
 
     let registry_id = env.register_contract(None, RegistryContract);
-    astroid_registry::RegistryContractClient::new(&env, &registry_id).initialize(&admin);
+    Baobab_registry::RegistryContractClient::new(&env, &registry_id).initialize(&admin);
     assert_eq!(
         RegistryClient::new(&env, &registry_id).try_lookup(&unknown, &ModuleKind::Treasury),
         Err(Ok(Error::NotFound))
     );
 
     let policy_id = env.register_contract(None, PolicyContract);
-    astroid_policy::PolicyContractClient::new(&env, &policy_id).initialize();
+    Baobab_policy::PolicyContractClient::new(&env, &policy_id).initialize();
     let asset = Address::generate(&env);
     assert_eq!(
         PolicyClient::new(&env, &policy_id).try_check_transfer(&unknown, &asset, &admin, &1),
@@ -168,7 +168,7 @@ fn registry_policy_and_budget_decode_canonical_errors() {
     );
 
     let budget_id = env.register_contract(None, BudgetContract);
-    astroid_budget::BudgetContractClient::new(&env, &budget_id).initialize(&admin);
+    Baobab_budget::BudgetContractClient::new(&env, &budget_id).initialize(&admin);
     assert_eq!(
         BudgetClient::new(&env, &budget_id).try_remaining(&unknown),
         Err(Ok(Error::NotFound))
@@ -210,7 +210,7 @@ fn proposal_serves_the_proposal_interface() {
     let approver = Address::generate(&env);
 
     let id = env.register_contract(None, ProposalContract);
-    let contract = astroid_proposal::ProposalContractClient::new(&env, &id);
+    let contract = Baobab_proposal::ProposalContractClient::new(&env, &id);
     let multisig_id = env.register_contract(None, MultiSigContract);
     MultiSigContractClient::new(&env, &multisig_id).initialize(
         &vec![
@@ -262,7 +262,7 @@ fn escrow_serves_the_escrow_interface() {
     let arbiter = Address::generate(&env);
 
     let id = env.register_contract(None, EscrowContract);
-    let contract = astroid_escrow::EscrowContractClient::new(&env, &id);
+    let contract = Baobab_escrow::EscrowContractClient::new(&env, &id);
     contract.initialize(&admin);
 
     // A fresh contract has created nothing, and an unknown id answers through

@@ -23,11 +23,11 @@
 //! moved. An authorization check that fires after the money has already changed
 //! hands is not an authorization check.
 
-use astroid_policy::{PolicyContract, PolicyContractClient};
-use astroid_registry::{RegistryContract, RegistryContractClient};
-use astroid_shared::errors::Error;
-use astroid_shared::types::{ModuleKind, Payment};
-use astroid_treasury::{TreasuryContract, TreasuryContractClient};
+use Baobab_policy::{PolicyContract, PolicyContractClient};
+use Baobab_registry::{RegistryContract, RegistryContractClient};
+use Baobab_shared::errors::Error;
+use Baobab_shared::types::{ModuleKind, Payment};
+use Baobab_treasury::{TreasuryContract, TreasuryContractClient};
 use soroban_sdk::testutils::Address as _;
 use soroban_sdk::{token, Address, BytesN, Env, String, Vec};
 

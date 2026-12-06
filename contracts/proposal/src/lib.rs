@@ -1,5 +1,5 @@
 #![no_std]
-//! # Astroid Proposal Contract
+//! # Baobab Proposal Contract
 //!
 //! Represents an action awaiting approval and drives it through the lifecycle
 //! (PRD Doc 7 §Proposal):
@@ -165,23 +165,23 @@
 
 mod timelock;
 
-use astroid_interfaces::{MultisigClient, ProposalInterface, UpgradeableInterface};
+use Baobab_interfaces::{MultisigClient, ProposalInterface, UpgradeableInterface};
 // The lifecycle vocabulary lives in the interfaces crate so the multisig, the
 // wallet and off-chain consumers all decode the same `u32` discriminants. The
 // contract consumes the shared definition and re-exports it under its old name,
 // so existing callers keep working against a single source of truth.
-pub use astroid_interfaces::proposal::ProposalState;
-use astroid_shared::auth;
-use astroid_shared::constants::{
+pub use Baobab_interfaces::proposal::ProposalState;
+use Baobab_shared::auth;
+use Baobab_shared::constants::{
     INSTANCE_BUMP_AMOUNT, INSTANCE_LIFETIME_THRESHOLD, MAX_APPROVERS, MAX_DEPENDENCIES,
     MAX_PRUNE_BATCH, PERSISTENT_BUMP_AMOUNT, PERSISTENT_LIFETIME_THRESHOLD,
     PROPOSAL_QUORUM_PERCENT,
 };
-use astroid_shared::errors::Error;
-use astroid_shared::events;
-use astroid_shared::math::{checked_add, checked_add_u64, checked_mul_u64};
-use astroid_shared::types::AssetAmount;
-use astroid_shared::validation::require_non_empty;
+use Baobab_shared::errors::Error;
+use Baobab_shared::events;
+use Baobab_shared::math::{checked_add, checked_add_u64, checked_mul_u64};
+use Baobab_shared::types::AssetAmount;
+use Baobab_shared::validation::require_non_empty;
 use soroban_sdk::{
     contract, contractimpl, contracttype, token::TokenClient, Address, Env, String, Vec,
 };
@@ -1496,14 +1496,14 @@ impl UpgradeableInterface for ProposalContract {
         admin: Address,
         registry: Address,
     ) -> Result<(), Error> {
-        astroid_interfaces::upgrade::set_authority(&env, &caller, &admin, &registry)
+        Baobab_interfaces::upgrade::set_authority(&env, &caller, &admin, &registry)
     }
 
     /// Read the recorded upgrade authority.
     fn get_upgrade_authority(
         env: Env,
-    ) -> Result<astroid_interfaces::upgrade::UpgradeAuthority, Error> {
-        astroid_interfaces::upgrade::get_authority(&env)
+    ) -> Result<Baobab_interfaces::upgrade::UpgradeAuthority, Error> {
+        Baobab_interfaces::upgrade::get_authority(&env)
     }
 
     /// Replace this contract's code with `wasm_hash`.
@@ -1512,10 +1512,10 @@ impl UpgradeableInterface for ProposalContract {
     /// `wasm_hash` must be approved for `ModuleKind::Proposal` in the registry.
     /// Any other outcome leaves the contract running its current code.
     fn upgrade(env: Env, caller: Address, wasm_hash: soroban_sdk::BytesN<32>) -> Result<(), Error> {
-        astroid_interfaces::upgrade::perform(
+        Baobab_interfaces::upgrade::perform(
             &env,
             &caller,
-            astroid_shared::types::ModuleKind::Proposal,
+            Baobab_shared::types::ModuleKind::Proposal,
             wasm_hash,
         )
     }

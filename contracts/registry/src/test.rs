@@ -4,9 +4,9 @@ extern crate std;
 use crate::{
     BoundHash, DataKey, RegistryContract, RegistryContractClient, RegistryRole, VersionRecord,
 };
-use astroid_shared::constants::{MAX_REGISTRY_BATCH, PERSISTENT_BUMP_AMOUNT};
-use astroid_shared::errors::Error;
-use astroid_shared::types::{ModuleId, ModuleInfo, ModuleKind};
+use Baobab_shared::constants::{MAX_REGISTRY_BATCH, PERSISTENT_BUMP_AMOUNT};
+use Baobab_shared::errors::Error;
+use Baobab_shared::types::{ModuleId, ModuleInfo, ModuleKind};
 use soroban_sdk::testutils::{storage::Persistent as _, Address as _, AuthorizedFunction, Ledger};
 use soroban_sdk::{
     contract, contractimpl, symbol_short, testutils::Events, vec, Address, BytesN, Env, IntoVal,
@@ -3988,7 +3988,7 @@ fn registry_self_upgrade_refuses_a_zero_wasm_hash() {
 
 #[test]
 fn org_registration_emits_canonical_category_action_subject_topics() {
-    use astroid_shared::events::topic;
+    use Baobab_shared::events::topic;
     use soroban_sdk::TryFromVal;
     let (env, client, admin) = setup();
     let org = String::from_str(&env, "acme");
@@ -4182,13 +4182,13 @@ fn interface_check_rejects_a_contract_serving_another_surface() {
 // Issue #452: wallet module upgrade hook
 // ---------------------------------------------------------------------------
 
-use astroid_interfaces::WalletModuleUpgradeHookInterface;
+use Baobab_interfaces::WalletModuleUpgradeHookInterface;
 
 #[contract]
 pub struct MockWalletUpgradeHook;
 
 #[contractimpl]
-impl astroid_interfaces::WalletModuleUpgradeHookInterface for MockWalletUpgradeHook {
+impl Baobab_interfaces::WalletModuleUpgradeHookInterface for MockWalletUpgradeHook {
     fn validate_upgrade_hook(env: Env, module: Address) -> Result<bool, Error> {
         let invalid: Option<Address> = env
             .storage()

@@ -1,9 +1,9 @@
-use astroid_interfaces::PolicyClient;
-use astroid_policy::{
+use Baobab_interfaces::PolicyClient;
+use Baobab_policy::{
     PolicyCombinationStrategy, PolicyContract, PolicyContractClient, PolicyDecision,
     PolicyDenialReason, RuleNode, RuleOp, RuleTree, TransactionPayload,
 };
-use astroid_shared::errors::Error;
+use Baobab_shared::errors::Error;
 use soroban_sdk::{
     testutils::{Address as _, Events, Ledger},
     vec, Address, BytesN, Env, IntoVal, String, Symbol, TryFromVal, Val, Vec,

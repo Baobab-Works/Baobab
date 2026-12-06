@@ -1,7 +1,7 @@
 //! Deterministic, protocol-wide error codes.
 //!
 //! Every contract returns variants of this single enum so that off-chain
-//! consumers (the Astroid API, SDK and dashboard) can map a stable `u32` code
+//! consumers (the Baobab API, SDK and dashboard) can map a stable `u32` code
 //! to a meaningful message. Numeric values are grouped by domain and MUST NOT
 //! be reordered or reused once released — they are part of the public ABI.
 //!
@@ -529,7 +529,7 @@ impl Error {
     }
 
     /// The canonical `UPPER_SNAKE_CASE` name for this variant — the identifier
-    /// an off-chain consumer (the Astroid API, SDK and dashboard) keys its
+    /// an off-chain consumer (the Baobab API, SDK and dashboard) keys its
     /// message catalogue off, alongside [`Error::code`].
     ///
     /// The name is a stable part of the published error contract, exactly like
@@ -539,7 +539,7 @@ impl Error {
     ///
     /// The Rust variant keeps its `CamelCase` spelling on purpose. Renaming the
     /// variants would break every call site in the workspace, every downstream
-    /// crate that imports `astroid_shared`, and the SDK's generated bindings,
+    /// crate that imports `Baobab_shared`, and the SDK's generated bindings,
     /// all to change a spelling no on-chain consumer can see. The wire name is
     /// the published contract; this is the single place it is written down.
     pub const fn wire_name(self) -> &'static str {
@@ -650,7 +650,7 @@ impl Error {
     /// premature-release refusals the name the issue specifies (`EscrowLocked`)
     /// while staying bit-identical on the wire: `Error::EscrowLocked as u32 ==
     /// Error::TimelockNotExpired as u32 == 91` (`TIMELOCK_NOT_EXPIRED`), and
-    /// the two compare equal. Every early-release gate in `astroid-escrow`
+    /// the two compare equal. Every early-release gate in `Baobab-escrow`
     /// returns this constant; no numeric value changed.
     ///
     /// Deliberately *not* listed in [`Error::ALL`]: that table enumerates the

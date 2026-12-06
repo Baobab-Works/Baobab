@@ -1,6 +1,6 @@
 # Security Policy
 
-Astroid is financial infrastructure for autonomous AI agents. We take security
+Baobab is financial infrastructure for autonomous AI agents. We take security
 seriously and appreciate responsible disclosure.
 
 ## Supported Versions
@@ -13,7 +13,7 @@ latest release.
 
 **Do not open a public GitHub issue for security reports.**
 
-Email `security@astroid.dev` with:
+Email `security@Baobab.dev` with:
 
 - A description of the vulnerability and its impact
 - Steps to reproduce (proof of concept if possible)
@@ -35,4 +35,4 @@ timeline within five business days.
 - **Storage minimization.** Only store what must be trusted by everyone. Never
   store AI reasoning, analytics, or any off-chain data.
 
-Thank you for helping keep the Astroid ecosystem safe.
+Thank you for helping keep the Baobab ecosystem safe.

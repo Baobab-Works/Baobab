@@ -20,13 +20,13 @@
 //! than re-reading it: e.g. an outbound movement reads the tracked
 //! `Balance(wallet, asset)` a single time to both verify and debit it.
 
-use astroid_shared::constants::{
+use Baobab_shared::constants::{
     INSTANCE_BUMP_AMOUNT, INSTANCE_LIFETIME_THRESHOLD, PERSISTENT_BUMP_AMOUNT,
     PERSISTENT_LIFETIME_THRESHOLD,
 };
-use astroid_shared::ensure;
-use astroid_shared::errors::Error;
-use astroid_shared::types::WalletData;
+use Baobab_shared::ensure;
+use Baobab_shared::errors::Error;
+use Baobab_shared::types::WalletData;
 use soroban_sdk::{contracttype, Address, Env, String};
 
 #[contracttype]

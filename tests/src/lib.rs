@@ -1,4 +1,4 @@
-//! End-to-end integration tests for the Astroid contract workspace.
+//! End-to-end integration tests for the Baobab contract workspace.
 //!
 //! Each test deploys all eight workspace contracts into a single mock Soroban
 //! [`Env`] in dependency order and drives the full agent spending lifecycle

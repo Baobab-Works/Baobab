@@ -7,7 +7,7 @@
 //! governance/threshold state. The contract logic in `lib.rs` re-exports these
 //! items, so their public paths are unchanged.
 
-use astroid_interfaces::ProposalState;
+use Baobab_interfaces::ProposalState;
 use soroban_sdk::{contracttype, Address, Bytes, Symbol, Val, Vec};
 
 #[contracttype]

@@ -1,7 +1,7 @@
 #![no_std]
-//! # astroid-interfaces
+//! # Baobab-interfaces
 //!
-//! Shared interface traits for the Astroid protocol. Each trait is annotated
+//! Shared interface traits for the Baobab protocol. Each trait is annotated
 //! with [`soroban_sdk::contractclient`], which generates a strongly-typed
 //! cross-contract client (e.g. `PolicyClient`, `BudgetClient`, `RegistryClient`).
 //!
@@ -11,7 +11,7 @@
 //!   `#[contractimpl]` block or expose matching entrypoints from an existing
 //!   `#[contractimpl]` block.
 //!
-//! This is how Astroid keeps the dependency graph acyclic — `Registry → others`
+//! This is how Baobab keeps the dependency graph acyclic — `Registry → others`
 //! and `Treasury → {Policy, Budget}` — without any contract crate depending on
 //! another contract crate at compile time.
 //!
@@ -19,14 +19,14 @@
 //!
 //! | Trait                      | Served by                | Generated client     |
 //! |----------------------------|--------------------------|----------------------|
-//! | [`RegistryInterface`]      | `astroid-registry`       | `RegistryClient`     |
-//! | [`WalletInterface`]        | `astroid-wallet`         | `WalletClient`       |
-//! | [`PolicyInterface`]        | `astroid-policy`         | `PolicyClient`       |
-//! | [`BudgetInterface`]        | `astroid-budget`         | `BudgetClient`       |
-//! | [`TreasuryInterface`]      | `astroid-treasury`       | `TreasuryClient`     |
-//! | [`MultisigInterface`]      | `astroid-multisig`       | `MultisigClient`     |
-//! | [`ProposalInterface`]      | `astroid-proposal`       | `ProposalClient`     |
-//! | [`EscrowInterface`]        | `astroid-escrow`         | `EscrowClient`       |
+//! | [`RegistryInterface`]      | `Baobab-registry`       | `RegistryClient`     |
+//! | [`WalletInterface`]        | `Baobab-wallet`         | `WalletClient`       |
+//! | [`PolicyInterface`]        | `Baobab-policy`         | `PolicyClient`       |
+//! | [`BudgetInterface`]        | `Baobab-budget`         | `BudgetClient`       |
+//! | [`TreasuryInterface`]      | `Baobab-treasury`       | `TreasuryClient`     |
+//! | [`MultisigInterface`]      | `Baobab-multisig`       | `MultisigClient`     |
+//! | [`ProposalInterface`]      | `Baobab-proposal`       | `ProposalClient`     |
+//! | [`EscrowInterface`]        | `Baobab-escrow`         | `EscrowClient`       |
 //! | [`UpgradeableInterface`]   | all eight contracts      | `UpgradeableClient`  |
 //!
 //! Every fallible method returns the canonical [`Error`] so a cross-contract
@@ -44,8 +44,8 @@ pub use upgrade::{WalletModuleUpgradeHookClient, WalletModuleUpgradeHookInterfac
 #[cfg(test)]
 mod test;
 
-use astroid_shared::errors::{BudgetError, Error};
-use astroid_shared::types::{AssetBalance, ModuleId, ModuleInfo, ModuleKind, WalletData};
+use Baobab_shared::errors::{BudgetError, Error};
+use Baobab_shared::types::{AssetBalance, ModuleId, ModuleInfo, ModuleKind, WalletData};
 use soroban_sdk::{contractclient, Address, Bytes, BytesN, Env, String, Vec};
 
 /// Version of the interface surface declared in this crate. Bump it whenever a

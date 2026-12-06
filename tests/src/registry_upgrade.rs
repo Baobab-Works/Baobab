@@ -6,10 +6,10 @@
 //! and a consumer contract resolves a version through the registry's
 //! verification surface with a cross-contract call.
 
-use astroid_registry::{RegistryContract, RegistryContractClient};
-use astroid_shared::errors::Error;
-use astroid_shared::types::ModuleKind;
-use astroid_wallet::{WalletContract, WalletContractClient};
+use Baobab_registry::{RegistryContract, RegistryContractClient};
+use Baobab_shared::errors::Error;
+use Baobab_shared::types::ModuleKind;
+use Baobab_wallet::{WalletContract, WalletContractClient};
 use soroban_sdk::testutils::Address as _;
 use soroban_sdk::{contract, contractimpl, Address, BytesN, Env};
 

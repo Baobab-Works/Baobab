@@ -5,12 +5,12 @@ use crate::{
     quorum, validate_multisig_threshold, BatchApproval, BatchCall, GovernanceChange,
     MultiSigContract, MultiSigContractClient, QuorumStatus, SignerWeight,
 };
-use astroid_interfaces::ProposalState;
-use astroid_shared::constants::{
+use Baobab_interfaces::ProposalState;
+use Baobab_shared::constants::{
     GOVERNANCE_GRACE_PERIOD, MAX_BATCH_CALLS, MAX_SIGNERS, MAX_TIMELOCK_DELAY, MIN_TIMELOCK_DELAY,
     THRESHOLD_CHANGE_DELAY_LEDGERS,
 };
-use astroid_shared::errors::Error;
+use Baobab_shared::errors::Error;
 use soroban_sdk::testutils::{Address as _, AuthorizedFunction, Events, Ledger};
 use soroban_sdk::{
     contract, contractimpl, contracttype, symbol_short, vec, Address, Bytes, Env, IntoVal, Symbol,
@@ -3042,7 +3042,7 @@ fn quorum_shortfall_has_a_dedicated_error_code() {
 
 #[test]
 fn signer_changes_emit_canonical_topics() {
-    use astroid_shared::events::topic;
+    use Baobab_shared::events::topic;
     use soroban_sdk::testutils::Events;
     use soroban_sdk::TryFromVal;
     let h = setup(&[1, 1], 1);

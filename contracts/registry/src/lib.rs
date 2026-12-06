@@ -1,6 +1,6 @@
 #![no_std]
 #![allow(clippy::too_many_arguments)]
-//! # Astroid Registry Contract
+//! # Baobab Registry Contract
 //!
 //! The backbone of the protocol and its single source of truth. The registry
 //! records, per organization:
@@ -85,7 +85,7 @@
 //! The registry is the only module in the protocol it cannot delegate the
 //! ordering of. Every other contract is moved forward by
 //! [`RegistryContract::upgrade_module`], but the registry's own code is replaced
-//! through [`astroid_shared`]'s shared upgrade gate, which takes a bare WASM hash
+//! through [`Baobab_shared`]'s shared upgrade gate, which takes a bare WASM hash
 //! and checks exactly two things: that the caller is the recorded upgrade admin,
 //! and that the hash is approved for [`ModuleKind::Organization`]. Neither is a
 //! statement about ordering. An approved hash stays approved for as long as some
@@ -119,21 +119,21 @@
 //! nothing else — no auth, no code swap — so a deployer can confirm a target
 //! advances the registry before asking for the swap.
 
-use astroid_interfaces::upgrade::UpgradeAuthorizationInterface;
-use astroid_interfaces::{
+use Baobab_interfaces::upgrade::UpgradeAuthorizationInterface;
+use Baobab_interfaces::{
     BudgetClient, EscrowClient, MultisigClient, PolicyClient, ProposalClient, RegistryClient,
     RegistryInterface, TreasuryClient, UpgradeableInterface, WalletClient,
     WalletModuleUpgradeHookClient,
 };
-use astroid_shared::constants::{
+use Baobab_shared::constants::{
     MAX_APPROVERS, MAX_REGISTRY_BATCH, MAX_UPGRADE_AUDIT_ENTRIES, PERSISTENT_BUMP_AMOUNT,
     PERSISTENT_LIFETIME_THRESHOLD, UPGRADE_PROPOSAL_EXPIRY,
 };
-use astroid_shared::ensure;
-use astroid_shared::errors::Error;
-use astroid_shared::events::{self, ContractEvent, UpgradeAudit};
-use astroid_shared::types::{ModuleId, ModuleInfo, ModuleKind};
-use astroid_shared::validation::{require_non_empty, require_valid_wasm_hash};
+use Baobab_shared::ensure;
+use Baobab_shared::errors::Error;
+use Baobab_shared::events::{self, ContractEvent, UpgradeAudit};
+use Baobab_shared::types::{ModuleId, ModuleInfo, ModuleKind};
+use Baobab_shared::validation::{require_non_empty, require_valid_wasm_hash};
 use soroban_sdk::{
     contract, contractimpl, contracttype, symbol_short, vec, Address, BytesN, Env, String, Vec,
 };
@@ -543,7 +543,7 @@ impl RegistryContract {
         }
         env.storage().persistent().set(&key, &new_owner);
         Self::bump(&env, &key);
-        astroid_shared::events::publish(
+        Baobab_shared::events::publish(
             &env,
             ContractEvent::OrgOwnerChanged {
                 org: org.clone(),
@@ -610,7 +610,7 @@ impl RegistryContract {
             env.storage().persistent().remove(&dkey);
         }
         Self::clear_module_version(&env, &org, kind);
-        astroid_shared::events::publish(
+        Baobab_shared::events::publish(
             &env,
             ContractEvent::RegistryModuleUpdated {
                 org: org.clone(),
@@ -907,7 +907,7 @@ impl RegistryContract {
             env.storage().persistent().set(&lkey, &version);
             Self::bump(&env, &lkey);
         }
-        astroid_shared::events::publish(
+        Baobab_shared::events::publish(
             &env,
             ContractEvent::RegistryVersionRegistered {
                 kind,
@@ -1330,7 +1330,7 @@ impl RegistryContract {
             env.storage().persistent().remove(&dkey);
         }
 
-        astroid_shared::events::publish(
+        Baobab_shared::events::publish(
             &env,
             ContractEvent::RegistryModuleUpgraded {
                 org: org.clone(),
@@ -1414,7 +1414,7 @@ impl RegistryContract {
             env.storage().persistent().remove(&dkey);
         }
 
-        astroid_shared::events::publish(
+        Baobab_shared::events::publish(
             &env,
             ContractEvent::RegistryModuleUpdated {
                 org: org.clone(),
@@ -1434,7 +1434,7 @@ impl RegistryContract {
         // too: consumers that only track `RegistryModuleUpgraded` see the same
         // history as they would have through `upgrade_module`.
         if existed {
-            astroid_shared::events::publish(
+            Baobab_shared::events::publish(
                 &env,
                 ContractEvent::RegistryModuleUpgraded {
                     org: org.clone(),
@@ -1562,7 +1562,7 @@ impl RegistryContract {
     /// answers whether that code is actually the kind of module it claims to be,
     /// so a Wallet version can never be bound to a contract that only speaks the
     /// Escrow surface. The probe is made through the strongly-typed
-    /// [`astroid_interfaces`] clients — one generated `#[contractclient]` per
+    /// [`Baobab_interfaces`] clients — one generated `#[contractclient]` per
     /// trait — rather than by comparing a hand-rolled selector list, so the
     /// check is compile-time tied to the same signatures cross-contract callers
     /// use:
@@ -1960,7 +1960,7 @@ impl RegistryContract {
             Error::Unauthorized
         );
         env.storage().instance().set(&DataKey::Frozen, &true);
-        astroid_shared::events::publish(
+        Baobab_shared::events::publish(
             &env,
             ContractEvent::RegistryFrozen {
                 org: org.clone(),
@@ -1985,7 +1985,7 @@ impl RegistryContract {
             Error::Unauthorized
         );
         env.storage().instance().set(&DataKey::Frozen, &false);
-        astroid_shared::events::publish(
+        Baobab_shared::events::publish(
             &env,
             ContractEvent::RegistryFrozen {
                 org: org.clone(),
@@ -2571,19 +2571,19 @@ impl UpgradeableInterface for RegistryContract {
         admin: Address,
         registry: Address,
     ) -> Result<(), Error> {
-        if astroid_interfaces::upgrade::get_authority(&env).is_err() {
+        if Baobab_interfaces::upgrade::get_authority(&env).is_err() {
             // `set_authority` performs the `require_auth`; checking identity
             // here without a second auth keeps a single signature per call.
             ensure!(Self::is_admin(&env, &caller), Error::Unauthorized);
         }
-        astroid_interfaces::upgrade::set_authority(&env, &caller, &admin, &registry)
+        Baobab_interfaces::upgrade::set_authority(&env, &caller, &admin, &registry)
     }
 
     /// Read the recorded upgrade authority.
     fn get_upgrade_authority(
         env: Env,
-    ) -> Result<astroid_interfaces::upgrade::UpgradeAuthority, Error> {
-        astroid_interfaces::upgrade::get_authority(&env)
+    ) -> Result<Baobab_interfaces::upgrade::UpgradeAuthority, Error> {
+        Baobab_interfaces::upgrade::get_authority(&env)
     }
 
     /// Replace this contract's code with `wasm_hash`.
@@ -2634,7 +2634,7 @@ impl UpgradeableInterface for RegistryContract {
         // signature, then the approval for this kind — the shared rule, resolved
         // against this contract's own approval list for the reason given above.
         caller.require_auth();
-        let authority = astroid_interfaces::upgrade::get_authority(&env)?;
+        let authority = Baobab_interfaces::upgrade::get_authority(&env)?;
         if authority.admin != caller && !Self::is_admin(&env, &caller) {
             return Err(Error::Unauthorized);
         }
@@ -2647,14 +2647,14 @@ impl UpgradeableInterface for RegistryContract {
         let plan = Self::plan_registry_upgrade(&env, &wasm_hash)?;
         // Gate 3. The pin moves with the code in the same invocation, so the
         // version this contract runs can never disagree with the code it runs.
-        astroid_interfaces::upgrade::apply(&env, ModuleKind::Organization, wasm_hash)?;
+        Baobab_interfaces::upgrade::apply(&env, ModuleKind::Organization, wasm_hash)?;
         env.storage()
             .instance()
             .set(&DataKey::RegistryVersion, &plan.to_version);
         env.storage()
             .instance()
             .extend_ttl(PERSISTENT_LIFETIME_THRESHOLD, PERSISTENT_BUMP_AMOUNT);
-        astroid_shared::events::publish(
+        Baobab_shared::events::publish(
             &env,
             ContractEvent::RegistryUpgraded {
                 from_version: plan.from_version,

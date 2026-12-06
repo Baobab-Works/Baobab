@@ -4,7 +4,7 @@
 
 - `propose`, `approve` and `execute` publish the standard
   `proposal/created`, `proposal/approved` and `proposal/executed` events
-  through `astroid_shared::events` (new `events::proposal_executed` helper).
+  through `Baobab_shared::events` (new `events::proposal_executed` helper).
   Topics and payloads are unchanged, so existing consumers see identical
   events. `proposal/approved` carries the aggregated signer weight that
   the threshold is measured against.

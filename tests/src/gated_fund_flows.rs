@@ -15,14 +15,14 @@
 //! The gate is exercised against the real registry contract, with real module
 //! registrations, so a registry outage (freeze) is also proven to fail closed.
 
-use astroid_budget::{BudgetContract, BudgetContractClient};
-use astroid_escrow::{EscrowContract, EscrowContractClient};
-use astroid_policy::{PolicyContract, PolicyContractClient};
-use astroid_registry::{RegistryContract, RegistryContractClient};
-use astroid_shared::errors::Error;
-use astroid_shared::types::{AssetAmount, ModuleKind};
-use astroid_treasury::{TreasuryContract, TreasuryContractClient};
-use astroid_wallet::{WalletContract, WalletContractClient};
+use Baobab_budget::{BudgetContract, BudgetContractClient};
+use Baobab_escrow::{EscrowContract, EscrowContractClient};
+use Baobab_policy::{PolicyContract, PolicyContractClient};
+use Baobab_registry::{RegistryContract, RegistryContractClient};
+use Baobab_shared::errors::Error;
+use Baobab_shared::types::{AssetAmount, ModuleKind};
+use Baobab_treasury::{TreasuryContract, TreasuryContractClient};
+use Baobab_wallet::{WalletContract, WalletContractClient};
 use soroban_sdk::{
     testutils::{Address as _, Ledger},
     token, vec, Address, Env, String, Vec,

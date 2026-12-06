@@ -1,9 +1,9 @@
 #![no_std]
 #![allow(clippy::too_many_arguments)]
-//! # Astroid Policy Contract
+//! # Baobab Policy Contract
 //!
 //! Verifies that a proposed transfer complies with the ACTIVE policy
-//! configuration (PRD Doc 7 §Policy). The Astroid backend owns the human-facing
+//! configuration (PRD Doc 7 §Policy). The Baobab backend owns the human-facing
 //! policy graph; this contract stores only a cryptographic hash of the active
 //! configuration and a small set of scalar gates so on-chain verification is
 //! cheap, fast and tamper-evident (PRD "Policy Hash Verification" enhancement).
@@ -143,13 +143,13 @@
 //! event. With the mode off the gate is a no-op, so existing policies keep
 //! their behaviour until governance opts in.
 
-use astroid_interfaces::{PolicyInterface, UpgradeableInterface};
-use astroid_shared::constants::{SECONDS_PER_DAY, SECONDS_PER_MONTH};
-use astroid_shared::errors::Error;
-use astroid_shared::events::{self, ContractEvent};
-use astroid_shared::math::{checked_add, checked_sub};
-use astroid_shared::types::AssetAmount;
-use astroid_shared::validation::{
+use Baobab_interfaces::{PolicyInterface, UpgradeableInterface};
+use Baobab_shared::constants::{SECONDS_PER_DAY, SECONDS_PER_MONTH};
+use Baobab_shared::errors::Error;
+use Baobab_shared::events::{self, ContractEvent};
+use Baobab_shared::math::{checked_add, checked_sub};
+use Baobab_shared::types::AssetAmount;
+use Baobab_shared::validation::{
     require_non_empty, require_non_negative_amount, require_positive_amount,
 };
 use soroban_sdk::{
@@ -1108,7 +1108,7 @@ impl PolicyContract {
     ///
     /// `start_time` and `end_time` are times of day in seconds since midnight
     /// UTC; the window repeats every `window_days` seconds (86 400 for a
-    /// standard day, shared with [`astroid_shared::constants::SECONDS_PER_DAY`]).
+    /// standard day, shared with [`Baobab_shared::constants::SECONDS_PER_DAY`]).
     /// A transaction whose time of day — read from `env.ledger().timestamp()` —
     /// falls outside `[start_time, end_time)` is denied by `check_transfer`
     /// with [`Error::PolicyDenied`]. A window may cross midnight
@@ -3140,8 +3140,8 @@ impl PolicyInterface for PolicyContract {
 /// legacy tuple-topic helper and the canonical [`ContractEvent`] schema.
 fn events_policy_violation(env: &Env, policy_id: &String, reason: &str) {
     let r = soroban_sdk::Symbol::new(env, reason);
-    astroid_shared::events::policy_violation(env, policy_id, r.clone());
-    astroid_shared::events::publish(
+    Baobab_shared::events::policy_violation(env, policy_id, r.clone());
+    Baobab_shared::events::publish(
         env,
         ContractEvent::PolicyViolation {
             policy_id: policy_id.clone(),
@@ -3164,14 +3164,14 @@ impl UpgradeableInterface for PolicyContract {
         admin: Address,
         registry: Address,
     ) -> Result<(), Error> {
-        astroid_interfaces::upgrade::set_authority(&env, &caller, &admin, &registry)
+        Baobab_interfaces::upgrade::set_authority(&env, &caller, &admin, &registry)
     }
 
     /// Read the recorded upgrade authority.
     fn get_upgrade_authority(
         env: Env,
-    ) -> Result<astroid_interfaces::upgrade::UpgradeAuthority, Error> {
-        astroid_interfaces::upgrade::get_authority(&env)
+    ) -> Result<Baobab_interfaces::upgrade::UpgradeAuthority, Error> {
+        Baobab_interfaces::upgrade::get_authority(&env)
     }
 
     /// Replace this contract's code with `wasm_hash`.
@@ -3180,10 +3180,10 @@ impl UpgradeableInterface for PolicyContract {
     /// `wasm_hash` must be approved for `ModuleKind::Policy` in the registry.
     /// Any other outcome leaves the contract running its current code.
     fn upgrade(env: Env, caller: Address, wasm_hash: soroban_sdk::BytesN<32>) -> Result<(), Error> {
-        astroid_interfaces::upgrade::perform(
+        Baobab_interfaces::upgrade::perform(
             &env,
             &caller,
-            astroid_shared::types::ModuleKind::Policy,
+            Baobab_shared::types::ModuleKind::Policy,
             wasm_hash,
         )
     }

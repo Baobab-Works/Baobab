@@ -4,8 +4,8 @@
 //! UTC-midnight window reset, the exact-boundary cases, owner gating, input
 //! validation, and the shared error codes each refusal reports.
 
-use astroid_shared::constants::SECONDS_PER_DAY;
-use astroid_shared::errors::Error;
+use Baobab_shared::constants::SECONDS_PER_DAY;
+use Baobab_shared::errors::Error;
 use soroban_sdk::{
     testutils::{Address as _, Ledger},
     Address, BytesN, Env, String,

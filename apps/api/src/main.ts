@@ -21,19 +21,19 @@ async function bootstrap() {
 
   // Swagger configuration
   const config = new DocumentBuilder()
-    .setTitle('Blog ApI') // Add a title
-    .setDescription('The API description')// Add a description
+    .setTitle('Baobab API')
+    .setDescription('REST API for Baobab permanent endowments on Stellar')
     .setTermsOfService('http://localhost:3000/terms of service')
-    .setVersion('1.0') // Set the API version
+    .setVersion('1.0')
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('api', app, document); // Serve Swagger at '/api'
+  SwaggerModule.setup('docs', app, document);
 
   //making intwerceptor global
   app.useGlobalInterceptors(new DataResponseInterceptor)
 
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(process.env.PORT ?? 4000);
 }
 
 bootstrap();

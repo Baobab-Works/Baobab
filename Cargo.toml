@@ -1,8 +1,8 @@
 # Baobab — Smart Contract Workspace (Soroban / Stellar)
 #
-# The blockchain / trust layer of the Baobab platform: a Financial Operating
-# System for autonomous AI agents on Stellar. See PRD Document 7 for the
-# authoritative smart-contract architecture.
+# The on-chain trust layer of the Baobab platform: permanent endowments on
+# Stellar, where donor principal is locked and only yield is ever distributed.
+# See docs/ for design notes, the threat model and the principal invariant.
 #
 # soroban-sdk is pinned once here (v21.x) and referenced by every member via
 # `soroban-sdk = { workspace = true }` so all crates build against one version.
@@ -27,9 +27,9 @@ members = [
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-authors = ["Baobab <opensource@Baobab.dev>"]
-repository = "https://github.com/BaobabHQ/Baobab-contract"
-homepage = "https://Baobab.dev"
+authors = ["Baobab <opensource@baobab.dev>"]
+repository = "https://github.com/baobab-labs/baobab"
+homepage = "https://baobab.dev"
 rust-version = "1.74"
 
 [workspace.dependencies]

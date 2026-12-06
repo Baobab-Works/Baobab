@@ -35,7 +35,7 @@ Examples of unacceptable behavior:
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to the community leaders responsible for enforcement at
-`conduct@Baobab.dev`. All complaints will be reviewed and investigated
+`conduct@baobab.dev`. All complaints will be reviewed and investigated
 promptly and fairly.
 
 This Code of Conduct is adapted from the [Contributor Covenant][homepage],

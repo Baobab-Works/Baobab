@@ -61,7 +61,7 @@ trustees plus a public timelock.
 - 🔒 **Principal protection** enforced by an on-chain invariant
 - 🌱 **Endowment factory** so any community can start one
 - 🔌 **Pluggable yield adapters** for different yield sources
-- 🧑‍🏫 **Trustee governance** with m-of-n approvals for grants and settings
+- 🗳️ **Trustee governance** with m-of-n approvals for grants and settings
 - 🎓 **Grant distributor** with schedules, pausing and recipient claims
 - 🪵 **Growth rings**: a public timeline of every donation
 - 🧾 **Donor receipts** and yearly giving summaries

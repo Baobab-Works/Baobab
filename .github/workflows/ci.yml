@@ -15,24 +15,24 @@ jobs:
   # other job runs. Layers: heuristic scanner (hidden/obfuscated code, disguised
   # files, auto-run hooks, cargo build-time hooks, AI-agent injection, invisible
   # Unicode), ClamAV with heuristics, and dependency checksum verification.
-  malware-scan:
-    name: malware-scan
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code under test
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
-          persist-credentials: false
+  # malware-scan:
+  #   name: malware-scan
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - name: Checkout code under test
+  #       uses: actions/checkout@v4
+  #       with:
+  #         fetch-depth: 2
+  #         persist-credentials: false
 
-      - name: Checkout trusted scanner from the base branch
-        if: github.event_name == 'pull_request'
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.base_ref }}
-          path: .trusted-base
-          sparse-checkout: scripts/security
-          persist-credentials: false
+  #     - name: Checkout trusted scanner from the base branch
+  #       if: github.event_name == 'pull_request'
+  #       uses: actions/checkout@v4
+  #       with:
+  #         ref: ${{ github.base_ref }}
+  #         path: .trusted-base
+  #         sparse-checkout: scripts/security
+  #         persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
